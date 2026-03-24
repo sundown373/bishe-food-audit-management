@@ -31,9 +31,10 @@ class Config:
     # 应用密钥（用于session加密等）
     SECRET_KEY = os.environ.get('SECRET_KEY') or 'dev-secret-key-change-in-production'
     
-    # 数据库配置
-    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL') or \
-        'mysql+pymysql://root:ct0319-@localhost:3306/food_rating?charset=utf8mb4'
+    # 数据库配置：优先使用环境变量，避免在代码中硬编码账号/密码
+    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL')
+    if not SQLALCHEMY_DATABASE_URI:
+        raise ValueError("DATABASE_URL must be set in environment")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ECHO = False  # 是否打印SQL语句（开发时设为True便于调试）
     
@@ -73,6 +74,8 @@ class ProductionConfig(Config):
     SECRET_KEY = os.environ.get('SECRET_KEY')
     if not SECRET_KEY:
         raise ValueError("SECRET_KEY must be set in production environment")
+    if not os.environ.get('DATABASE_URL'):
+        raise ValueError("DATABASE_URL must be set in production environment")
 
 
 # 配置字典
