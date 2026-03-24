@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="loading-wrap" wx:if="{{loading}}"><text>加载中...</text></view>
+  <view class="content" wx:else>
+    <view class="tip" wx:if="{{!list.length}}">暂无任务，请先发布暗访任务</view>
+    <view
+      class="audit-card"
+      wx:for="{{list}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="goReviewList"
+    >
+      <view class="row1">
+        <text class="title">{{item.title}}</text>
+        <text class="badge-pending" wx:if="{{item.pending_review_count > 0}}">待审 {{item.pending_review_count}}</text>
+      </view>
+      <text class="store" wx:if="{{item.store_name}}">🏪 {{item.store_name}}</text>
+      <view class="row2">
+        <text class="meta">{{item.status_label}} · 暗访提交 {{item.submission_total}} 条</text>
+        <text class="link">去审核 ›</text>
+      </view>
+    </view>
+  </view>
+</view>

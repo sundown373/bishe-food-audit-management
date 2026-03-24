@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+  <view class="content" wx:elif="{{coupon}}">
+    <view class="section card-info">
+      <text class="store-name">{{coupon.store_name}}</text>
+      <text class="amount">¥{{coupon.amount}}</text>
+      <text class="status-tag status-{{coupon.status}}">{{coupon.status_text}}</text>
+      <text class="valid">有效期至 {{coupon.valid_until_text}}</text>
+    </view>
+    <view class="section code-section">
+      <view class="qrcode-wrap">
+        <image
+          class="qrcode-img"
+          src="{{qrImageUrl}}"
+          mode="aspectFit"
+          show-menu-by-longpress="true"
+        />
+      </view>
+      <text class="code-hint">店长可扫描上方二维码或输入下方激活码核销</text>
+      <view class="code-box">
+        <text class="code-text">{{coupon.code}}</text>
+      </view>
+      <button class="btn-copy" bindtap="copyCode">复制激活码</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="card">
+    <view class="field">
+      <text class="label">整改说明</text>
+      <textarea class="textarea" placeholder="请填写整改措施与结果" value="{{content}}" bindinput="onContentInput" maxlength="500"/>
+    </view>
+    <view class="field">
+      <text class="label">整改图片</text>
+      <button class="btn-choose" bindtap="chooseImage">选择图片</button>
+      <view class="imgs" wx:if="{{images && images.length}}">
+        <image wx:for="{{images}}" wx:key="*this" wx:for-item="url" class="thumb" src="{{url}}" mode="aspectFill"/>
+      </view>
+    </view>
+    <view class="field">
+      <text class="label">整改视频（可选）</text>
+      <button class="btn-choose" bindtap="chooseVideo">选择视频</button>
+      <text class="video-tip" wx:if="{{video}}">已选择视频</text>
+    </view>
+    <button class="btn-submit" bindtap="submit" disabled="{{submitting}}">{{submitting ? '提交中...' : '提交整改'}}</button>
+  </view>
+</view>

@@ -1,0 +1,33 @@
+<view class="page">
+  <view class="tip" wx:if="{{!userInfo}}">请先登录第三方质检账号</view>
+  <view class="content" wx:elif="{{userInfo}}">
+    <view class="section" wx:if="{{!hasJoined}}">
+      <text class="title">绑定总部</text>
+      <view class="field">
+        <input class="input" placeholder="搜索总部昵称或手机号" value="{{keyword}}" bindinput="onKeywordInput"/>
+        <button class="btn-search" bindtap="searchHeadquarters">搜索</button>
+      </view>
+      <view class="list" wx:if="{{list && list.length}}">
+        <view class="card" wx:for="{{list}}" wx:key="id">
+          <text class="name">{{item.nickname}}</text>
+          <text class="phone">{{item.phone}}</text>
+          <button size="mini" bindtap="applyJoin" data-id="{{item.id}}">申请绑定</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="section" wx:if="{{joinedHeadquarters && joinedHeadquarters.length}}">
+      <text class="title">已绑定总部</text>
+      <view class="card" wx:for="{{joinedHeadquarters}}" wx:key="application_id">
+        <text class="name">{{item.headquarters_nickname}}</text>
+        <button size="mini" type="warn" bindtap="quitHeadquarters" data-id="{{item.headquarters_id}}">退出</button>
+      </view>
+    </view>
+  </view>
+  <view class="tab-bar">
+    <view class="tab active" data-url="/pages/inspector/index" bindtap="goTab">总部</view>
+    <view class="tab" data-url="/pages/inspector/appeal-list" bindtap="goTab">申诉</view>
+    <view class="tab" data-url="/pages/inspector/profile" bindtap="goTab">个人</view>
+  </view>
+</view>
+

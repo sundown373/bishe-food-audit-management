@@ -1,0 +1,71 @@
+<view class="page">
+  <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+  <view class="content" wx:elif="{{detail}}">
+    <view class="card msg-card">
+      <view class="msg-title">{{detail.task_title || '暗访审核需整改'}}</view>
+      <view class="msg-time" wx:if="{{detail.submission && detail.submission.created_at}}">{{detail.submission.created_at.slice(0,16).replace('T',' ')}}</view>
+    </view>
+
+    <block wx:if="{{detail.submission}}">
+      <view class="card section">
+        <view class="section-title">暗访提交</view>
+        <view class="info-row" wx:if="{{detail.task_title}}">
+          <text class="label">任务</text><text class="val">{{detail.task_title}}</text>
+        </view>
+        <view class="info-row" wx:if="{{detail.store_name}}">
+          <text class="label">店铺</text><text class="val">{{detail.store_name}}</text>
+        </view>
+        <view class="info-row" wx:if="{{detail.submission.user_comment}}">
+          <text class="label">用户点评</text><text class="val desc">{{detail.submission.user_comment}}</text>
+        </view>
+        <view class="info-row" wx:if="{{detail.submission.rating_overall != null}}">
+          <text class="label">用户评分</text><text class="val">{{detail.submission.rating_overall}} 星</text>
+        </view>
+        <view class="imgs" wx:if="{{detail.submission.image_urls && detail.submission.image_urls.length}}">
+          <image
+            wx:for="{{detail.submission.image_urls}}"
+            wx:key="*this"
+            class="thumb"
+            src="{{item}}"
+            mode="aspectFill"
+            data-url="{{item}}"
+            bindtap="previewImage"
+          />
+        </view>
+      </view>
+
+      <view class="card section" wx:if="{{detail.submission.ai_analysis_summary}}">
+        <view class="section-title">AI 点评</view>
+        <view class="ai-score" wx:if="{{detail.submission.ai_score != null}}">综合分：{{detail.submission.ai_score}} 分</view>
+        <text class="ai-summary">{{detail.submission.ai_analysis_summary}}</text>
+      </view>
+
+      <view class="card section" wx:if="{{detail.submission.ai_dimensions && detail.submission.ai_dimensions.length}}">
+        <view class="section-title">AI 分析</view>
+        <view class="info-row">
+          <text class="label">维度评分</text>
+        </view>
+        <view wx:for="{{detail.submission.ai_dimensions}}" wx:key="key" class="info-row">
+          <text class="label">{{item.label}}</text>
+          <text class="val">{{item.score}} 分 {{item.comment}}</text>
+        </view>
+      </view>
+
+      <view class="card section" wx:if="{{detail.hq_review}}">
+        <view class="section-title">总部点评</view>
+        <view class="info-row" wx:if="{{detail.hq_review.content}}">
+          <text class="val desc">{{detail.hq_review.content}}</text>
+        </view>
+        <view class="info-row" wx:if="{{detail.hq_review.rectification_standard}}">
+          <text class="label">整改标准</text><text class="val desc">{{detail.hq_review.rectification_standard}}</text>
+        </view>
+      </view>
+    </block>
+
+    <view class="card actions" wx:if="{{detail.submission}}">
+      <button class="btn btn-rectify" bindtap="goRectify">提交整改</button>
+      <button class="btn btn-appeal" bindtap="goAppeal">申诉</button>
+    </view>
+  </view>
+</view>
+

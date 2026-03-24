@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "总部指标",
+  "usingComponents": {
+    "ec-canvas": "/ec-canvas/ec-canvas"
+  }
+}

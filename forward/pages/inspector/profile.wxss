@@ -1,0 +1,77 @@
+.page {
+  padding: 16px;
+  padding-bottom: 60px;
+}
+.loading {
+  text-align: center;
+  padding: 24px;
+  color: #999;
+}
+.avatar-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.avatar-btn {
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 32px;
+  border: 1px solid #eee;
+}
+.role {
+  margin-left: 12px;
+  font-size: 16px;
+  color: #333;
+}
+.field {
+  margin-bottom: 12px;
+}
+.label {
+  display: block;
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 4px;
+}
+.input {
+  border: 1px solid #eee;
+  border-radius: 4px;
+  padding: 6px 8px;
+  font-size: 14px;
+}
+.addr-row {
+  display: flex;
+  align-items: center;
+}
+.btn-loc {
+  margin-left: 8px;
+}
+.btn-submit {
+  margin-top: 16px;
+}
+.tab-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  border-top: 1px solid #eee;
+  background: #fff;
+  height: 48px;
+}
+.tab {
+  flex: 1;
+  text-align: center;
+  line-height: 48px;
+  font-size: 14px;
+  color: #666;
+}
+.tab.active {
+  color: #007aff;
+  font-weight: 500;
+}
+

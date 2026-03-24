@@ -1,0 +1,44 @@
+<view class="page">
+  <view class="header">
+    <text class="title">数据</text>
+  </view>
+
+  <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+  <view class="empty-tip" wx:elif="{{!storeList.length}}">当前暂无管理的店铺</view>
+
+  <scroll-view class="stores-wrap" scroll-y="true" wx:else>
+    <view class="store-block" wx:for="{{storeList}}" wx:key="store_id">
+      <view class="store-title">{{item.store_name || ('门店 ' + item.store_id)}}</view>
+      <view class="chart-hint" wx:if="{{!item.months || !item.months.length}}">
+        <text class="hint">该店暂无暗访趋势数据</text>
+      </view>
+      <block wx:else>
+        <view class="chart-block">
+          <ec-canvas
+            id="storeChart-{{item.store_id}}"
+            canvas-id="storeChart-{{item.store_id}}"
+            ec="{{storeEc}}"
+            disable-scroll="true"
+          ></ec-canvas>
+        </view>
+        <view class="chart-block dim-block">
+          <ec-canvas
+            id="storeDimChart-{{item.store_id}}"
+            canvas-id="storeDimChart-{{item.store_id}}"
+            ec="{{storeEc}}"
+            disable-scroll="true"
+          ></ec-canvas>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+
+  <view class="tab-bar">
+    <view class="tab-item" data-url="/pages/manager/index" bindtap="goTab">首页</view>
+    <view class="tab-item" data-url="/pages/manager/store" bindtap="goTab">店铺</view>
+    <view class="tab-item" data-url="/pages/manager/verify-coupon" bindtap="goTab">核销</view>
+    <view class="tab-item" data-url="/pages/manager/message" bindtap="goTab">消息</view>
+    <view class="tab-item active" data-url="/pages/manager/stats" bindtap="goTab">数据</view>
+    <view class="tab-item" data-url="/pages/manager/profile" bindtap="goTab">个人</view>
+  </view>
+</view>

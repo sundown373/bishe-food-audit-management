@@ -1,0 +1,91 @@
+<view class="page">
+  <view class="header" wx:if="{{task}}">
+    <text class="title">提交任务</text>
+    <text class="subtitle">{{task.title}}</text>
+    <text class="subtitle" wx:if="{{task.store_name}}">店铺：{{task.store_name}}</text>
+    <text class="subtitle desc" wx:if="{{task.description}}">任务说明：{{task.description}}</text>
+  </view>
+
+  <view class="content">
+    <!-- 评分问卷：按维度 + 小项打星，3星=一般/没感觉 -->
+    <view class="section" wx:for="{{ratingGroups}}" wx:key="key" wx:for-item="group">
+      <view class="section-title-row">
+        <text class="section-title">{{group.title}}</text>
+        <text class="section-tip">3星为一般/没感觉</text>
+      </view>
+      <view class="rating-list">
+        <view class="rating-item" wx:for="{{group.items}}" wx:key="key" wx:for-item="q">
+          <text class="rating-label">{{q.label}}</text>
+          <view class="stars">
+            <text
+              class="star {{ratings[group.key][q.key] >= star ? 'active' : ''}}"
+              wx:for="{{starRange}}"
+              wx:key="*this"
+              wx:for-item="star"
+              data-group="{{group.key}}"
+              data-field="{{q.key}}"
+              data-value="{{star}}"
+              bindtap="onStarTap"
+            >★</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 主观文字点评 -->
+    <view class="section">
+      <view class="section-title">主观点评（可选）</view>
+      <textarea
+        class="textarea"
+        placeholder="请填写本次暗访中你最真实的感受、细节和建议（可选）"
+        value="{{innerComment}}"
+        bindinput="onInnerCommentInput"
+      />
+    </view>
+
+    <view class="section">
+      <view class="section-title-row">
+        <text class="section-title">照片</text>
+        <text class="section-tip">可多选，建议拍摄关键场景</text>
+      </view>
+      <view class="media-row">
+        <view
+          class="img-wrap"
+          wx:for="{{images}}"
+          wx:key="*this"
+        >
+          <image class="img" src="{{item}}" mode="aspectFill" data-index="{{index}}" bindtap="previewImage" />
+          <text class="img-remove" data-index="{{index}}" bindtap="removeImage">删除</text>
+        </view>
+        <view class="img-add" bindtap="addImage">+</view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title-row">
+        <text class="section-title">视频</text>
+        <text class="section-tip">可多条，建议录制环境与服务过程</text>
+      </view>
+      <view class="media-row">
+        <view
+          class="video-wrap"
+          wx:for="{{videos}}"
+          wx:key="*this"
+        >
+          <text class="video-name">视频{{index + 1}}</text>
+          <text class="video-remove" data-index="{{index}}" bindtap="removeVideo">删除</text>
+        </view>
+        <view class="video-add" bindtap="addVideo">添加视频</view>
+      </view>
+    </view>
+
+    <view class="hint-text">
+      评分问卷用于结构化打分；至少需提交「照片」或「视频」中的一类内容，数量不限，可组合使用。
+    </view>
+
+    <view class="btn-wrap">
+      <button class="btn-submit" loading="{{submitting}}" bindtap="submit">提交</button>
+    </view>
+  </view>
+</view>
+

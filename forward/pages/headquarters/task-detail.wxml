@@ -1,0 +1,61 @@
+<view class="page">
+  <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+
+  <view class="content" wx:elif="{{task}}">
+    <view class="header-row">
+      <text class="task-title">{{task.title}}</text>
+      <text class="task-status status-{{task.status}}">{{statusLabel}}</text>
+    </view>
+
+    <view class="section">
+      <view class="section-title">任务信息</view>
+      <view class="info-row" bindtap="goStore" wx:if="{{task.store_name}}">
+        <text class="label">关联店铺</text>
+        <text class="val link">{{task.store_name}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">截止时间</text>
+        <text class="val">{{task.deadlineText}}</text>
+      </view>
+      <view class="info-row" wx:if="{{task.reward_amount}}">
+        <text class="label">奖励金额</text>
+        <text class="val">¥{{task.reward_amount}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">接单人数</text>
+        <text class="val">{{task.acceptance_count != null ? task.acceptance_count : 0}}{{task.max_acceptances ? ' / ' + task.max_acceptances : ''}} 人</text>
+      </view>
+      <view class="info-row">
+        <text class="label">接单状态</text>
+        <text class="val">{{task.accepting_stopped ? '已停止接单' : '接受接单中'}}</text>
+      </view>
+      <view class="info-row" wx:if="{{task.description}}">
+        <text class="label">描述</text>
+        <text class="val desc">{{task.description}}</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title-row">
+        <text class="section-title">暗访提交（{{submissions.length}} 条）</text>
+        <button class="btn-review" wx:if="{{submissions.length > 0}}" bindtap="goReviewList">审核</button>
+      </view>
+      <view class="empty-tip" wx:if="{{submissions.length === 0}}">暂无暗访提交</view>
+      <view class="sub-item" wx:for="{{displaySubmissions}}" wx:key="id" data-id="{{item.id}}" bindtap="goReviewDetail">
+        <view class="sub-head">
+          <text class="sub-meta">用户 {{item.user_id}} · {{item.createdText}}</text>
+          <text class="sub-status status-{{item.status}}">{{item.statusLabel}}</text>
+        </view>
+        <text class="sub-score" wx:if="{{item.ai_score != null}}">AI 评分：{{item.ai_score}} 分</text>
+        <text class="sub-summary" wx:if="{{item.ai_analysis_summary}}">{{item.ai_analysis_summary}}</text>
+      </view>
+      <view class="more-tip" wx:if="{{submissions.length > 3}}">仅显示最近 3 条，点击「审核」查看全部</view>
+    </view>
+
+    <view class="actions" wx:if="{{task.status !== 3}}">
+      <button class="btn btn-edit" bindtap="onEdit">编辑任务</button>
+      <button class="btn btn-stop" wx:if="{{!task.accepting_stopped}}" bindtap="stopAccepting">停止接单</button>
+      <button class="btn btn-cancel" bindtap="cancelTask">取消任务</button>
+    </view>
+  </view>
+</view>

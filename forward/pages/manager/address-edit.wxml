@@ -1,0 +1,19 @@
+<view class="page">
+  <view class="header"><text class="title">编辑地址</text></view>
+  <view class="section">
+    <view class="field">
+      <text class="label">位置</text>
+      <view class="location-row">
+        <view class="btn-location" bindtap="chooseLocation">{{hasLocation ? '重新选择位置' : '在地图上选择位置'}}</view>
+      </view>
+      <view class="location-tip" wx:if="{{hasLocation}}">已选：经度 {{longitude}}，纬度 {{latitude}}</view>
+    </view>
+    <view class="field">
+      <text class="label">地址</text>
+      <input class="input" placeholder="选点后自动填入，也可手动输入" value="{{address}}" bindinput="onAddressInput" />
+    </view>
+  </view>
+  <view class="btn-wrap">
+    <button class="btn-save" bindtap="save">保存</button>
+  </view>
+</view>

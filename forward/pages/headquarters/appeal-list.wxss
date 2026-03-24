@@ -1,0 +1,32 @@
+.page {
+  padding: 12px;
+}
+.loading,
+.empty {
+  text-align: center;
+  padding: 24px;
+  color: #999;
+}
+.list {
+  margin-top: 4px;
+}
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.label {
+  color: #888;
+}
+.val {
+  color: #333;
+}
+

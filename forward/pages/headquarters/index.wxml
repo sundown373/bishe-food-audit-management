@@ -1,0 +1,130 @@
+<!-- 总部首页：工作台概览 -->
+<view class="page">
+  <view class="header">
+    <text class="title">总部工作台</text>
+    <view class="user-row" bindtap="onLogout">
+      <image class="avatar" src="{{userInfo.avatar_url || '/images/bg.png'}}" mode="aspectFill" />
+      <text class="nickname">{{userInfo.nickname || '总部'}}</text>
+    </view>
+  </view>
+
+  <view class="content" wx:if="{{!loading}}">
+    <view class="cards">
+      <view class="card">
+        <text class="card-num">{{stats.stores_count}}</text>
+        <text class="card-label">店铺总数</text>
+      </view>
+      <view class="card">
+        <text class="card-num">{{stats.tasks_total}}</text>
+        <text class="card-label">任务总数</text>
+      </view>
+      <view class="card highlight">
+        <text class="card-num">{{stats.pending_review_count}}</text>
+        <text class="card-label">待审核数</text>
+      </view>
+      <view class="card highlight">
+        <text class="card-num">{{appealPendingCount}}</text>
+        <text class="card-label">待申诉处理</text>
+      </view>
+    </view>
+
+    <view class="block pending-block" bindtap="goAuditTasks">
+      <view class="block-title">
+        <text>审核暗访任务</text>
+        <text class="badge" wx:if="{{stats.pending_review_count > 0}}">{{stats.pending_review_count}}</text>
+      </view>
+      <text class="block-desc">按任务查看暗访提交并审核（与任务详情内审核一致）</text>
+    </view>
+
+    <view class="block pending-block" bindtap="goAppealHandle">
+      <view class="block-title">
+        <text>申诉处理</text>
+        <text class="badge" wx:if="{{appealPendingCount > 0}}">{{appealPendingCount}}</text>
+      </view>
+      <text class="block-desc">待总部处理或第三方已裁决待确认的申诉</text>
+    </view>
+
+    <view class="block pending-block" bindtap="goInspectorManage">
+      <view class="block-title">
+        <text>第三方管理</text>
+      </view>
+      <text class="block-desc">查看和管理第三方质检账号</text>
+    </view>
+
+    <view class="section-title">快捷操作</view>
+    <view class="actions">
+      <view class="action-row">
+        <view class="action-item action-half" bindtap="goPublishTask">
+          <text class="action-icon">📋</text>
+          <text class="action-text">发布任务</text>
+        </view>
+        <view class="action-item action-half" bindtap="goStores">
+          <text class="action-icon">🏪</text>
+          <text class="action-text">店铺管理</text>
+        </view>
+      </view>
+      <view class="action-row">
+        <view class="action-item action-half" bindtap="goTasks">
+          <text class="action-icon">📌</text>
+          <text class="action-text">任务列表</text>
+        </view>
+        <view class="action-item action-half" bindtap="goStats">
+          <text class="action-icon">📊</text>
+          <text class="action-text">服务韧性指数</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-head">
+      <text class="section-title">最新任务</text>
+      <text class="section-more" bindtap="goTasks">全部 ›</text>
+    </view>
+    <view class="empty-tip small" wx:if="{{!recentTasks.length}}">暂无任务</view>
+    <view
+      class="home-task-card"
+      wx:for="{{recentTasks}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="goTaskDetail"
+    >
+      <view class="htc-row">
+        <text class="htc-title">{{item.title}}</text>
+        <text class="htc-status">{{item.statusLabel}}</text>
+      </view>
+      <text class="htc-store" wx:if="{{item.store_name}}">{{item.store_name}}</text>
+      <text class="htc-meta">截止 {{item.deadlineText}}</text>
+    </view>
+
+    <view class="section-head">
+      <text class="section-title">用户点评</text>
+      <text class="section-more" bindtap="goStores">店铺 ›</text>
+    </view>
+    <view class="empty-tip small" wx:if="{{!recentFeedbacks.length}}">暂无点评</view>
+    <view
+      class="home-fb-card"
+      wx:for="{{recentFeedbacks}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="goFeedbackDetail"
+    >
+      <view class="hfb-head">
+        <text class="hfb-store">{{item.store_name || '店铺'}}</text>
+        <text class="hfb-star" wx:if="{{item.rating}}">{{item.rating}} 星</text>
+      </view>
+      <text class="hfb-content">{{item.content}}</text>
+      <text class="hfb-time">{{item.createdText}}</text>
+    </view>
+  </view>
+
+  <view class="loading-wrap" wx:else>
+    <text>加载中...</text>
+  </view>
+
+  <view class="tab-bar">
+    <view class="tab-item active" data-url="/pages/headquarters/index" bindtap="goTab">首页</view>
+    <view class="tab-item" data-url="/pages/headquarters/store" bindtap="goTab">店铺</view>
+    <view class="tab-item" data-url="/pages/headquarters/task" bindtap="goTab">任务</view>
+    <view class="tab-item" data-url="/pages/headquarters/manager" bindtap="goTab">店长</view>
+    <view class="tab-item" data-url="/pages/headquarters/stats" bindtap="goTab">总部</view>
+  </view>
+</view>

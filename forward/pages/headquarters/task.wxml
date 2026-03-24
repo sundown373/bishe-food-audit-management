@@ -1,0 +1,49 @@
+<view class="page">
+  <view class="header">
+    <text class="title">任务管理</text>
+    <view class="btn-add" bindtap="goAdd">+ 发布任务</view>
+  </view>
+
+  <view class="tabs">
+    <view
+      class="tab-item {{tabIndex === index ? 'active' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="label"
+      data-index="{{index}}"
+      bindtap="onTabChange"
+    >{{item.label}}</view>
+  </view>
+
+  <view class="list-wrap">
+    <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+    <view class="empty-tip" wx:elif="{{empty}}">暂无任务，点击上方「发布任务」创建</view>
+    <block wx:else>
+      <view
+        class="card"
+        wx:for="{{list}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="goDetail"
+      >
+        <view class="card-head">
+          <text class="card-title">{{item.title}}</text>
+          <text class="card-status status-{{item.status}}">{{item.statusLabel}}</text>
+        </view>
+        <text class="card-store" wx:if="{{item.store_name}}">店铺：{{item.store_name}}</text>
+        <view class="card-meta">
+          <text class="meta-item">截止 {{item.deadlineText}}</text>
+          <text class="meta-item" wx:if="{{item.max_acceptances}}">已接 {{item.acceptance_count || 0}}/{{item.max_acceptances}} 人</text>
+          <text class="meta-item reward" wx:if="{{item.reward_amount}}">奖励 ¥{{item.reward_amount}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="tab-bar">
+    <view class="tab-item" data-url="/pages/headquarters/index" bindtap="goTab">首页</view>
+    <view class="tab-item" data-url="/pages/headquarters/store" bindtap="goTab">店铺</view>
+    <view class="tab-item active" data-url="/pages/headquarters/task" bindtap="goTab">任务</view>
+    <view class="tab-item" data-url="/pages/headquarters/manager" bindtap="goTab">店长</view>
+    <view class="tab-item" data-url="/pages/headquarters/stats" bindtap="goTab">总部</view>
+  </view>
+</view>

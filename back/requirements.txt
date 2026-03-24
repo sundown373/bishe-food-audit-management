@@ -1,0 +1,24 @@
+# Flask Web Framework
+Flask==3.0.0
+Flask-SQLAlchemy==3.1.1
+Flask-Cors==4.0.0
+
+# Database Driver
+PyMySQL==1.1.0
+cryptography==41.0.7
+
+# HTTP Requests and API Calls
+requests==2.31.0
+
+# Tencent Cloud COS SDK (对象存储)
+cos-python-sdk-v5==1.9.41
+
+# LBS Location Calculation
+geopy==2.4.1
+
+# Environment Variables Management
+python-dotenv==1.0.0
+
+# WSGI Server (uncomment for Linux deployment)
+gunicorn==21.2.0
+

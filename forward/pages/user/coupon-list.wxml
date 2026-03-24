@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="header">
+    <text class="title">我的优惠券</text>
+    <view class="search-row">
+      <input
+        class="search-input"
+        placeholder="搜索店铺"
+        value="{{storeKeyword}}"
+        bindinput="onSearchInput"
+      />
+    </view>
+    <view class="filter-row">
+      <picker mode="selector" range="{{statusOptions}}" range-key="label" value="{{statusIndex}}" bindchange="onStatusChange">
+        <view class="filter-pill">有效性：{{statusOptions[statusIndex].label}}</view>
+      </picker>
+      <picker mode="selector" range="{{amountOptions}}" range-key="label" value="{{amountIndex}}" bindchange="onAmountChange">
+        <view class="filter-pill">金额：{{amountOptions[amountIndex].label}}</view>
+      </picker>
+    </view>
+  </view>
+  <view class="list-wrap">
+    <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+    <view class="empty-tip" wx:elif="{{empty}}">暂无优惠券</view>
+    <block wx:for="{{displayList}}" wx:key="id">
+      <view class="card card-{{item.status}}" data-id="{{item.id}}" bindtap="goDetail">
+        <view class="card-top">
+          <text class="card-amount">¥{{item.amount}}</text>
+          <text class="card-status">{{item.status_text}}</text>
+        </view>
+        <text class="card-store">店铺：{{item.store_name}}</text>
+        <text class="card-valid">有效期至 {{item.valid_until_text || item.valid_until}}</text>
+      </view>
+    </block>
+  </view>
+  <view class="tab-bar">
+    <view class="tab-item" data-url="/pages/user/index" bindtap="goTab">首页</view>
+    <view class="tab-item" data-url="/pages/user/task" bindtap="goTab">任务</view>
+    <view class="tab-item" data-url="/pages/user/feedback" bindtap="goTab">点评</view>
+    <view class="tab-item active" data-url="/pages/user/profile" bindtap="goTab">个人</view>
+  </view>
+</view>

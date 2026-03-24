@@ -1,0 +1,69 @@
+.page {
+  min-height: 100vh;
+  background: #f5f6fa;
+}
+.loading-wrap {
+  padding: 80rpx;
+  text-align: center;
+  color: #999;
+  font-size: 28rpx;
+}
+.content {
+  padding: 24rpx;
+  padding-bottom: 48rpx;
+}
+.tip {
+  text-align: center;
+  padding: 80rpx 32rpx;
+  color: #999;
+  font-size: 28rpx;
+}
+.audit-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 28rpx 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+.row1 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-bottom: 12rpx;
+}
+.title {
+  flex: 1;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.4;
+}
+.badge-pending {
+  flex-shrink: 0;
+  background: #fff1f0;
+  color: #cf1322;
+  font-size: 22rpx;
+  padding: 6rpx 14rpx;
+  border-radius: 8rpx;
+}
+.store {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+.row2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.meta {
+  font-size: 24rpx;
+  color: #999;
+}
+.link {
+  font-size: 26rpx;
+  color: #07c160;
+  font-weight: 500;
+}

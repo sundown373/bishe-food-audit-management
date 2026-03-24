@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+  <view class="empty" wx:elif="{{empty}}">暂无待处理申诉</view>
+  <view class="list" wx:else>
+    <view class="card" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <view class="row">
+        <text class="label">店铺</text>
+        <text class="val">{{item.store_name}}</text>
+      </view>
+      <view class="row">
+        <text class="label">状态</text>
+        <text class="val">{{item.status_text}}</text>
+      </view>
+      <view class="row">
+        <text class="label">申诉时间</text>
+        <text class="val">{{item.appealed_at && item.appealed_at.slice(0,16)}}</text>
+      </view>
+    </view>
+  </view>
+  <view class="tab-bar">
+    <view class="tab" data-url="/pages/inspector/index" bindtap="goTab">总部</view>
+    <view class="tab active" data-url="/pages/inspector/appeal-list" bindtap="goTab">申诉</view>
+    <view class="tab" data-url="/pages/inspector/profile" bindtap="goTab">个人</view>
+  </view>
+</view>
+

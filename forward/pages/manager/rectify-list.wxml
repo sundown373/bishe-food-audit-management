@@ -1,0 +1,40 @@
+<view class="page">
+  <view class="header">
+    <text class="title">暗访审核整改/申诉</text>
+  </view>
+
+  <view class="list-wrap">
+    <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+    <view class="empty-tip" wx:elif="{{empty}}">暂无需整改任务</view>
+    <block wx:else>
+      <view
+        class="card"
+        wx:for="{{list}}"
+        wx:key="submission_id"
+        data-submission-id="{{item.submission_id}}"
+        bindtap="goDetail"
+      >
+        <view class="row">
+          <text class="store">{{item.store_name || ('门店 ' + item.store_id)}}</text>
+        </view>
+        <view class="row">
+          <text class="label">任务</text>
+          <text class="val">{{item.task_title}}</text>
+        </view>
+        <view class="row">
+          <text class="label">总部审核结果</text>
+          <text class="val">需整改</text>
+        </view>
+        <view class="row" wx:if="{{item.appeal_status_text}}">
+          <text class="label">申诉结果</text>
+          <text class="val">{{item.appeal_status_text}}</text>
+        </view>
+        <view class="row" wx:if="{{item.hq_reviewed_at}}">
+          <text class="label">审核时间</text>
+          <text class="val">{{item.hq_reviewed_at.slice(0,16).replace('T',' ')}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>
+

@@ -1,0 +1,73 @@
+<view class="page">
+  <view class="loading-tip" wx:if="{{loadingStores}}">加载店铺列表中...</view>
+
+  <view class="form" wx:else>
+    <view class="section">
+      <view class="section-title">选择店铺</view>
+      <picker
+        mode="selector"
+        range="{{storeList}}"
+        range-key="name"
+        value="{{storeIndex}}"
+        bindchange="onStoreChange"
+      >
+        <view class="picker-row">
+          <text class="picker-label">{{storeList.length ? storeList[storeIndex].name : '请先添加店铺'}}</text>
+          <text class="picker-arrow">选择 ▼</text>
+        </view>
+      </picker>
+      <view class="tip" wx:if="{{storeList.length && storeList[storeIndex]}}">地址：{{storeList[storeIndex].address}}</view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">任务信息</view>
+      <view class="field">
+        <text class="label">任务标题</text>
+        <input class="input" placeholder="请输入任务标题" value="{{title}}" bindinput="onTitleInput" />
+      </view>
+      <view class="field">
+        <text class="label">任务描述</text>
+        <textarea class="textarea" placeholder="选填" value="{{description}}" bindinput="onDescriptionInput" maxlength="500" />
+      </view>
+      <view class="field">
+        <text class="label">截止日期</text>
+        <picker mode="date" value="{{deadlineDate}}" bindchange="onDeadlineDateChange">
+          <view class="picker-row">
+            <text class="picker-label">{{deadlineDate || '选择日期'}}</text>
+            <text class="picker-arrow">选择 ▼</text>
+          </view>
+        </picker>
+      </view>
+      <view class="field">
+        <text class="label">截止时间</text>
+        <picker mode="time" value="{{deadlineTime}}" bindchange="onDeadlineTimeChange">
+          <view class="picker-row">
+            <text class="picker-label">{{deadlineTime || '选择时间'}}</text>
+            <text class="picker-arrow">选择 ▼</text>
+          </view>
+        </picker>
+      </view>
+      <view class="field">
+        <text class="label">奖励金额（元）</text>
+        <input class="input" type="digit" placeholder="选填，如 50" value="{{rewardAmount}}" bindinput="onRewardInput" />
+      </view>
+      <view class="field">
+        <text class="label">最大接单人数</text>
+        <input class="input" type="number" placeholder="不填表示不限制" value="{{maxAcceptances}}" bindinput="onMaxAcceptancesInput" />
+      </view>
+      <view class="field">
+        <text class="label">最低用户星级要求</text>
+        <picker mode="selector" range="{{[1,2,3,4,5]}}" value="{{minRatingRequired - 1}}" bindchange="onMinRatingChange">
+          <view class="picker-row">
+            <text class="picker-label">{{minRatingRequired}} 星及以上</text>
+            <text class="picker-arrow">选择 ▼</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="btn-row">
+      <button class="btn btn-primary" bindtap="submit" loading="{{submitting}}" disabled="{{submitting}}">发布任务</button>
+    </view>
+  </view>
+</view>

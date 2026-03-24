@@ -1,0 +1,25 @@
+<view class="page">
+  <view class="card">
+    <view class="field">
+      <text class="label">申诉理由（必填）</text>
+      <textarea class="textarea" placeholder="请说明申诉理由与依据" value="{{appeal_reason}}" bindinput="onReasonInput" maxlength="500"/>
+    </view>
+    <view class="field">
+      <text class="label">原始评分（选填，便于第三方参考）</text>
+      <input class="input" type="digit" placeholder="如 60" value="{{original_score}}" bindinput="onScoreInput"/>
+    </view>
+    <view class="field">
+      <text class="label">辅证图片</text>
+      <button class="btn-choose" bindtap="chooseImage">选择图片</button>
+      <view class="imgs" wx:if="{{images && images.length}}">
+        <image wx:for="{{images}}" wx:key="*this" wx:for-item="url" class="thumb" src="{{url}}" mode="aspectFill"/>
+      </view>
+    </view>
+    <view class="field">
+      <text class="label">辅证视频（可选）</text>
+      <button class="btn-choose" bindtap="chooseVideo">选择视频</button>
+      <text class="video-tip" wx:if="{{video}}">已选择视频</text>
+    </view>
+    <button class="btn-submit" bindtap="submit" disabled="{{submitting}}">{{submitting ? '提交中...' : '提交申诉'}}</button>
+  </view>
+</view>

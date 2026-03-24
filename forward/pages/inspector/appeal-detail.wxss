@@ -1,0 +1,91 @@
+.page {
+  padding: 12px;
+  padding-bottom: 60px;
+}
+.loading {
+  text-align: center;
+  padding: 24px;
+  color: #999;
+}
+.tab-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  border-top: 1px solid #eee;
+  background: #fff;
+  height: 48px;
+}
+.tab {
+  flex: 1;
+  text-align: center;
+  line-height: 48px;
+  font-size: 14px;
+  color: #666;
+}
+.tab.active {
+  color: #007aff;
+  font-weight: 500;
+}
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+.section-title {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.label {
+  color: #888;
+}
+.val {
+  color: #333;
+  max-width: 60%;
+}
+.field {
+  margin-top: 8px;
+}
+.textarea {
+  width: 100%;
+  min-height: 80px;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  padding: 6px;
+  box-sizing: border-box;
+}
+.btn-choose {
+  margin-top: 4px;
+  font-size: 14px;
+}
+.imgs {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.thumb {
+  width: 70px;
+  height: 70px;
+  margin-right: 6px;
+  margin-bottom: 6px;
+  border-radius: 4px;
+}
+.video-tip {
+  margin-left: 8px;
+  font-size: 12px;
+  color: #666;
+}
+.btn-submit {
+  margin-top: 12px;
+}
+

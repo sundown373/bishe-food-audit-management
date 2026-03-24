@@ -1,0 +1,28 @@
+<view class="page">
+  <view class="header">
+    <text class="title">优惠券核销</text>
+  </view>
+  <view class="form">
+    <view class="row">
+      <text class="label">选择店铺</text>
+      <picker mode="selector" range="{{stores}}" range-key="name" value="{{storeIndex}}" bindchange="onStoreChange">
+        <view class="picker-val">{{stores[storeIndex].name || '请选择店铺'}}</view>
+      </picker>
+    </view>
+    <view class="row">
+      <text class="label">优惠券码</text>
+      <input class="input" placeholder="请输入或扫码" value="{{code}}" bindinput="onCodeInput" />
+    </view>
+    <view class="result" wx:if="{{resultMsg}}">{{resultMsg}}</view>
+    <button class="btn btn-primary" loading="{{loading}}" bindtap="submitVerify">确认核销</button>
+    <button class="btn btn-scan" bindtap="scanVerify">扫码核销</button>
+  </view>
+  <view class="tab-bar">
+    <view class="tab-item" data-url="/pages/manager/index" bindtap="goTab">首页</view>
+    <view class="tab-item" data-url="/pages/manager/store" bindtap="goTab">店铺</view>
+    <view class="tab-item active" data-url="/pages/manager/verify-coupon" bindtap="goTab">核销</view>
+    <view class="tab-item" data-url="/pages/manager/message" bindtap="goTab">消息</view>
+    <view class="tab-item" data-url="/pages/manager/stats" bindtap="goTab">数据</view>
+    <view class="tab-item" data-url="/pages/manager/profile" bindtap="goTab">个人</view>
+  </view>
+</view>

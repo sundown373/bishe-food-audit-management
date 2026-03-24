@@ -1,0 +1,46 @@
+<view class="page">
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+
+  <view class="content" wx:elif="{{feedback}}">
+    <view class="header">
+      <text class="title">{{feedback.store_name || ('门店 ' + feedback.store_id)}}</text>
+      <text class="sub">时间：{{createdText}}</text>
+    </view>
+
+    <view class="user-row">
+      <image class="avatar" src="{{feedback.user_avatar_url || '/images/bg.png'}}" mode="aspectFill" />
+      <view class="user-info">
+        <text class="name">{{feedback.user_nickname || ('用户 ' + feedback.user_id)}}</text>
+        <text class="rate">评分：{{feedback.rating}} 星</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">点评内容</view>
+      <text class="text">{{feedback.content}}</text>
+    </view>
+
+    <view class="section" wx:if="{{imageUrls && imageUrls.length}}">
+      <view class="section-title">图片</view>
+      <view class="img-grid">
+        <image
+          class="img"
+          wx:for="{{imageUrls}}"
+          wx:key="*this"
+          src="{{item}}"
+          mode="aspectFill"
+          data-url="{{item}}"
+          bindtap="previewImage"
+        />
+      </view>
+    </view>
+
+    <view class="section" wx:if="{{hasVideo}}">
+      <view class="section-title">视频</view>
+      <video class="video" src="{{videoUrl}}" controls />
+    </view>
+  </view>
+
+  <view class="hint" wx:else>暂无数据</view>
+</view>
+

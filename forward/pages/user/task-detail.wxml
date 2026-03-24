@@ -1,0 +1,134 @@
+<view class="page">
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+
+  <view class="content" wx:elif="{{task}}">
+    <!-- 任务信息 -->
+    <view class="section">
+      <view class="section-title">任务信息</view>
+      <view class="info-row">
+        <text class="label">任务标题</text>
+        <text class="val strong">{{task.title}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">任务状态</text>
+        <text class="val">{{statusLabel}}</text>
+      </view>
+      <view class="info-row" wx:if="{{task.store_name}}">
+        <text class="label">关联店铺</text>
+        <text class="val">{{task.store_name}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">截止时间</text>
+        <text class="val">{{task.deadlineText}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">奖励金额</text>
+        <text class="val">¥{{task.reward_amount || 0}}</text>
+      </view>
+      <view class="info-row" wx:if="{{task.description}}">
+        <text class="label">任务说明</text>
+        <text class="val multi">{{task.description}}</text>
+      </view>
+    </view>
+
+    <!-- 店铺信息 -->
+    <view class="section" wx:if="{{store}}">
+      <view class="section-title">店铺信息</view>
+      <view class="info-row">
+        <text class="label">店铺名称</text>
+        <text class="val strong">{{store.name}}</text>
+      </view>
+      <view class="info-row" bindtap="openMap">
+        <text class="label">地址</text>
+        <view class="val-row">
+          <text class="val link">{{store.address}}</text>
+          <text class="val map-hint">（点击查看地图）</text>
+        </view>
+      </view>
+      <view class="info-row" wx:if="{{store.detail_address}}">
+        <text class="label">详细地址</text>
+        <text class="val">{{store.detail_address}}</text>
+      </view>
+      <view class="info-row" wx:if="{{store.business_hours}}">
+        <text class="label">营业时间</text>
+        <text class="val">{{store.business_hours}}</text>
+      </view>
+      <view class="info-row" wx:if="{{store.cuisineText}}">
+        <text class="label">菜系/口味</text>
+        <text class="val">{{store.cuisineText}}</text>
+      </view>
+      <view class="info-row" wx:if="{{store.signatureText}}">
+        <text class="label">特色菜</text>
+        <text class="val">{{store.signatureText}}</text>
+      </view>
+      <view class="info-row" wx:if="{{store.phone}}">
+        <text class="label">联系电话</text>
+        <text class="val">{{store.phone}}</text>
+      </view>
+      <view class="info-row" wx:if="{{store.description}}">
+        <text class="label">店铺简介</text>
+        <text class="val multi">{{store.description}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">店铺图片</text>
+        <view class="image-row">
+          <block wx:if="{{store.image_urls && store.image_urls.length}}">
+            <image
+              wx:for="{{store.image_urls}}"
+              wx:key="*this"
+              class="store-img"
+              src="{{item}}"
+              mode="aspectFill"
+              data-index="{{index}}"
+              bindtap="previewImage"
+            />
+          </block>
+          <block wx:else>
+            <image class="store-img" src="{{defaultImage}}" mode="aspectFill" />
+          </block>
+        </view>
+      </view>
+    </view>
+
+    <view class="actions" wx:if="{{fromType === 'accept' && task.status === 0}}">
+      <button class="btn-accept" bindtap="acceptTask">接取任务</button>
+    </view>
+    <view class="section" wx:if="{{fromType === 'my' && showEndedSubmission}}">
+      <view class="section-title">我的提交内容</view>
+      <view class="info-row" wx:if="{{latestMySubmission && latestMySubmission.created_at}}">
+        <text class="label">提交时间</text>
+        <text class="val">{{latestMySubmission.created_at}}</text>
+      </view>
+      <view class="info-row" wx:if="{{latestMySubmission && latestMySubmission.user_comment}}">
+        <text class="label">我的评语</text>
+        <text class="val multi">{{latestMySubmission.user_comment}}</text>
+      </view>
+      <view class="info-row" wx:if="{{latestMySubmission && latestMySubmission.rating_overall != null}}">
+        <text class="label">我的评分</text>
+        <text class="val">{{latestMySubmission.rating_overall}} 星</text>
+      </view>
+      <view class="info-row" wx:if="{{latestHqStar != null}}">
+        <text class="label">总部给我的星级</text>
+        <text class="val strong">{{latestHqStar}} 星</text>
+      </view>
+      <view class="info-row" wx:if="{{latestMySubmission && latestMySubmission.image_urls && latestMySubmission.image_urls.length}}">
+        <text class="label">我提交的图片</text>
+        <view class="image-row">
+          <image
+            wx:for="{{latestMySubmission.image_urls}}"
+            wx:key="*this"
+            class="store-img"
+            src="{{item}}"
+            mode="aspectFill"
+          />
+        </view>
+      </view>
+    </view>
+    <view class="actions" wx:if="{{fromType === 'my' && !showEndedSubmission}}">
+      <button class="btn-accept" bindtap="submitTask">{{submitLabel}}</button>
+    </view>
+  </view>
+
+  <view class="hint" wx:else>任务不存在</view>
+</view>
+

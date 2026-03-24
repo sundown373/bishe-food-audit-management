@@ -1,0 +1,106 @@
+<view class="page">
+  <view class="header">
+    <text class="title">店长工作台</text>
+    <view class="user-row" bindtap="onLogout">
+      <image class="avatar" src="{{userInfo.avatarDisplayUrl || userInfo.avatar_url || '/images/bg.png'}}" mode="aspectFill" />
+      <text class="nickname">{{userInfo.nickname || '店长'}}</text>
+    </view>
+  </view>
+
+  <view class="content" wx:if="{{!loading}}">
+    <view class="cards">
+      <view class="card">
+        <text class="card-num">{{storesCount}}</text>
+        <text class="card-label">管理店铺数</text>
+      </view>
+      <view class="card">
+        <text class="card-num">{{rectifyCount}}</text>
+        <text class="card-label">需整改任务数</text>
+      </view>
+    </view>
+
+    <view class="section-title">快捷操作</view>
+    <view class="actions">
+      <view class="action-item action-full" bindtap="goRectifyList">
+        <text class="action-icon">🛠</text>
+        <text class="action-text">暗访审核整改/申诉</text>
+      </view>
+      <view class="action-row">
+        <view class="action-item action-half" bindtap="goStores">
+          <text class="action-icon">🏪</text>
+          <text class="action-text">店铺管理</text>
+        </view>
+        <view class="action-item action-half" bindtap="goMessage">
+          <text class="action-icon">💬</text>
+          <text class="action-text">消息</text>
+        </view>
+      </view>
+      <view class="action-row">
+        <view class="action-item action-half" bindtap="goStats">
+          <text class="action-icon">📊</text>
+          <text class="action-text">数据</text>
+        </view>
+        <view class="action-item action-half" bindtap="goVerify">
+          <text class="action-icon">✅</text>
+          <text class="action-text">核销</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title-inline">
+        <text class="section-title">最新消息</text>
+      </view>
+      <view class="empty-tip" wx:if="{{!latestMessages.length}}">暂无消息</view>
+      <view class="list-wrap" wx:else>
+        <view
+          class="msg-card"
+          wx:for="{{latestMessages}}"
+          wx:key="id"
+        >
+          <view class="msg-head">
+            <text class="msg-title">{{item.title}}</text>
+          </view>
+          <text class="msg-content" wx:if="{{item.content}}">{{item.content}}</text>
+          <text class="msg-time">{{item.created_at_display || item.created_at}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title-inline">
+        <text class="section-title">店铺点评</text>
+      </view>
+      <view class="empty-tip" wx:if="{{!latestFeedbacks.length}}">暂无店铺点评</view>
+      <view class="list-wrap" wx:else>
+        <view
+          class="feedback-card"
+          wx:for="{{latestFeedbacks}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="goFeedbackDetail"
+        >
+          <view class="fb-head">
+            <view class="fb-store">{{item.store_name || ('门店 ' + item.store_id)}}</view>
+            <text class="fb-rating">{{item.rating}} 星</text>
+          </view>
+          <text class="fb-content">{{item.content}}</text>
+          <text class="fb-time" wx:if="{{item.created_at}}">{{item.created_at.slice(0,16).replace('T',' ')}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="loading-wrap" wx:else>
+    <text>加载中...</text>
+  </view>
+
+  <view class="tab-bar">
+    <view class="tab-item active" data-url="/pages/manager/index" bindtap="goTab">首页</view>
+    <view class="tab-item" data-url="/pages/manager/store" bindtap="goTab">店铺</view>
+    <view class="tab-item" data-url="/pages/manager/verify-coupon" bindtap="goTab">核销</view>
+    <view class="tab-item" data-url="/pages/manager/message" bindtap="goTab">消息</view>
+    <view class="tab-item" data-url="/pages/manager/stats" bindtap="goTab">数据</view>
+    <view class="tab-item" data-url="/pages/manager/profile" bindtap="goTab">个人</view>
+  </view>
+</view>

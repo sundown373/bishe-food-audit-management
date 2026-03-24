@@ -1,0 +1,22 @@
+<view class="page">
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+  <view class="content" wx:elif="{{inspector}}">
+    <view class="card">
+      <view class="head">
+        <image class="avatar" src="{{inspector.avatar_url || '/images/bg.png'}}" mode="aspectFill" />
+        <view class="info">
+          <text class="name">{{inspector.nickname || '未设置昵称'}}</text>
+          <text class="meta">ID：{{inspector.id}}</text>
+          <text class="meta" wx:if="{{inspector.phone}}">电话：{{inspector.phone}}</text>
+        </view>
+      </view>
+      <view class="body">
+        <text class="meta" wx:if="{{inspector.address}}">所在地：{{inspector.address}}</text>
+        <text class="meta" wx:if="{{inspector.created_at}}">注册时间：{{inspector.created_at.slice(0,16).replace('T',' ')}}</text>
+      </view>
+    </view>
+
+    <button class="btn-delete" type="warn" bindtap="onDelete" disabled="{{submitting}}">{{submitting ? '处理中...' : '删除该第三方账号'}}</button>
+  </view>
+</view>
+

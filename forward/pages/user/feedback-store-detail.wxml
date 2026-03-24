@@ -1,0 +1,37 @@
+<view class="page">
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+  <view class="content" wx:elif="{{store}}">
+    <view class="header-row">
+      <text class="store-name">{{store.name}}</text>
+    </view>
+
+    <view class="section">
+      <view class="section-title">店铺图片</view>
+      <view class="images-wrap">
+        <block wx:if="{{imageUrls && imageUrls.length > 0}}">
+          <image wx:for="{{imageUrls}}" wx:key="*this" class="store-img" src="{{item}}" mode="aspectFill" />
+        </block>
+        <block wx:else>
+          <image class="store-img single" src="{{defaultImage}}" mode="aspectFill" />
+          <text class="placeholder-tip">暂无上传图片</text>
+        </block>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">店铺信息</view>
+      <view class="info-row" wx:if="{{store.address}}"><text class="label">地址</text><text class="val">{{store.address}}</text></view>
+      <view class="info-row" wx:if="{{store.detail_address}}"><text class="label">详细地址</text><text class="val">{{store.detail_address}}</text></view>
+      <view class="info-row" wx:if="{{store.phone}}"><text class="label">电话</text><text class="val">{{store.phone}}</text></view>
+      <view class="info-row"><text class="label">状态</text><text class="val">{{statusLabel}}</text></view>
+      <view class="info-row" wx:if="{{store.business_hours}}"><text class="label">营业时间</text><text class="val">{{store.business_hours}}</text></view>
+      <view class="info-row" wx:if="{{cuisineText}}"><text class="label">菜系/口味</text><text class="val">{{cuisineText}}</text></view>
+      <view class="info-row" wx:if="{{signatureDishesText}}"><text class="label">特色菜</text><text class="val">{{signatureDishesText}}</text></view>
+      <view class="info-row" wx:if="{{store.description}}"><text class="label">描述</text><text class="val desc">{{store.description}}</text></view>
+    </view>
+
+    <view class="btn-wrap">
+      <button class="btn-feedback" bindtap="goFeedback">去点评</button>
+    </view>
+  </view>
+</view>

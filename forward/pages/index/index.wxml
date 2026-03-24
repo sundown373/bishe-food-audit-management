@@ -1,0 +1,15 @@
+<!--index.wxml - 登录/注册入口页-->
+<view class="page">
+  <!-- 上半部分：背景图 + 程序名称 -->
+  <view class="top-section">
+    <image class="bg-image" src="/images/bg.png" mode="aspectFill" />
+    <view class="bg-mask"></view>
+    <text class="app-name">连锁餐饮业匿名众测平台</text>
+  </view>
+
+  <!-- 下半部分：两个按钮 -->
+  <view class="bottom-section">
+    <button class="btn btn-login" bindtap="onLogin">微信登录</button>
+    <button class="btn btn-register" bindtap="onRegister">注册账号</button>
+  </view>
+</view>

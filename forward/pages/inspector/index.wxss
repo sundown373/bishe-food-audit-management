@@ -1,0 +1,78 @@
+.page {
+  padding: 16px;
+  padding-bottom: 60px;
+}
+.title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.desc {
+  font-size: 14px;
+  color: #666;
+}
+.tip {
+  padding: 24px;
+  text-align: center;
+  color: #999;
+}
+.section {
+  margin-top: 8px;
+}
+.field {
+  margin-top: 8px;
+  display: flex;
+}
+.input {
+  flex: 1;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-size: 14px;
+}
+.btn-search {
+  margin-left: 8px;
+}
+.list {
+  margin-top: 8px;
+}
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+.name {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+.phone {
+  display: block;
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 4px;
+}
+.tab-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  border-top: 1px solid #eee;
+  background: #fff;
+  height: 48px;
+}
+.tab {
+  flex: 1;
+  text-align: center;
+  line-height: 48px;
+  font-size: 14px;
+  color: #666;
+}
+.tab.active {
+  color: #007aff;
+  font-weight: 500;
+}
+

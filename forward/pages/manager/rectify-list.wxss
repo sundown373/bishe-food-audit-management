@@ -1,0 +1,61 @@
+.page {
+  min-height: 100vh;
+  background: #f5f6fa;
+  padding-bottom: 100rpx;
+}
+
+.header {
+  background: #fff;
+  padding: 28rpx 24rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #333;
+}
+
+.list-wrap {
+  padding: 24rpx;
+}
+
+.loading-tip,
+.empty-tip {
+  text-align: center;
+  padding: 60rpx 24rpx;
+  color: #999;
+  font-size: 26rpx;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 22rpx 20rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.04);
+}
+
+.row {
+  display: flex;
+  margin-bottom: 6rpx;
+}
+
+.store {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.label {
+  width: 160rpx;
+  font-size: 26rpx;
+  color: #999;
+}
+
+.val {
+  flex: 1;
+  font-size: 26rpx;
+  color: #333;
+}
+

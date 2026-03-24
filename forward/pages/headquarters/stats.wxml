@@ -1,0 +1,155 @@
+<view class="page">
+    <!-- 概览卡片 -->
+    <view class="section">
+      <view class="section-title-row">
+        <text class="section-title">总部概览</text>
+        <button class="btn-refresh" bindtap="onRefresh" disabled="{{refreshing}}">{{refreshing ? '刷新中…' : '刷新'}}</button>
+      </view>
+      <view class="cards">
+        <view class="card">
+          <text class="card-num">{{dashboard.stores_count}}</text>
+          <text class="card-label">店铺总数</text>
+        </view>
+        <view class="card">
+          <text class="card-num">{{dashboard.tasks_total}}</text>
+          <text class="card-label">任务总数</text>
+        </view>
+      </view>
+      <view class="cards small">
+        <view class="card small">
+          <text class="card-num">{{dashboard.tasks_pending}}</text>
+          <text class="card-label">待接单</text>
+        </view>
+        <view class="card small">
+          <text class="card-num">{{dashboard.tasks_in_progress}}</text>
+          <text class="card-label">进行中</text>
+        </view>
+        <view class="card small">
+          <text class="card-num">{{dashboard.tasks_done}}</text>
+          <text class="card-label">已完成</text>
+        </view>
+        <view class="card small">
+          <text class="card-num">{{dashboard.tasks_cancelled}}</text>
+          <text class="card-label">已取消</text>
+        </view>
+      </view>
+      <view class="pending-pill">
+        <text class="pill-label">待审核提交</text>
+        <text class="pill-num">{{dashboard.pending_review_count}}</text>
+      </view>
+      <!-- 任务状态分布环形图 -->
+      <view class="chart-block">
+        <ec-canvas
+          id="taskStatusChart"
+          canvas-id="taskStatusChart"
+          ec="{{ecTaskStatus}}"
+          disable-scroll="true"
+        ></ec-canvas>
+      </view>
+    </view>
+
+    <!-- 服务韧性指数 -->
+    <view class="section">
+      <view class="section-title-row">
+        <text class="section-title">服务韧性指数</text>
+        <view class="month-input">
+          <input
+            class="month-field"
+            placeholder="YYYY-MM"
+            value="{{month}}"
+            bindinput="onMonthInput"
+            confirm-type="done"
+            bindconfirm="onMonthConfirm"
+          />
+        </view>
+      </view>
+      <view class="resilience-summary" wx:if="{{resilienceAvg != null}}">
+        <text class="summary-main">本月总部平均指数：{{resilienceAvg}} 分</text>
+        <text class="summary-sub">（综合好评率 / 整改及时率 / 整改质量提升度）</text>
+      </view>
+      <view class="placeholder" wx:if="{{!resilienceList.length}}">
+        <text class="hint">当前月份暂无指数数据，可在后台触发计算。</text>
+      </view>
+      <!-- 各店综合指数柱状图 -->
+      <view class="chart-block" wx:if="{{resilienceList.length}}">
+        <ec-canvas
+          id="resilienceBarChart"
+          canvas-id="resilienceBarChart"
+          ec="{{ecResilienceBar}}"
+          disable-scroll="true"
+        ></ec-canvas>
+      </view>
+      <!-- 好评率 / 整改及时率 / 质量提升度 多维对比 -->
+      <view class="chart-block" wx:if="{{resilienceList.length}}">
+        <ec-canvas
+          id="resilienceMultiChart"
+          canvas-id="resilienceMultiChart"
+          ec="{{ecResilienceMulti}}"
+          disable-scroll="true"
+        ></ec-canvas>
+      </view>
+      <!-- 整改及时率 vs 质量提升度 散点图 -->
+      <view class="chart-block" wx:if="{{resilienceList.length}}">
+        <ec-canvas
+          id="resilienceScatterChart"
+          canvas-id="resilienceScatterChart"
+          ec="{{ecResilienceScatter}}"
+          disable-scroll="true"
+        ></ec-canvas>
+      </view>
+      <view class="toplist" wx:if="{{resilienceTop5.length}}">
+        <view class="top-row" wx:for="{{resilienceTop5}}" wx:key="store_id">
+          <view class="top-meta">
+            <text class="top-rank">{{index + 1}}</text>
+            <view class="top-name-col">
+              <text class="top-name">{{item.store_name || ('门店 ' + item.store_id)}}</text>
+              <text class="top-score">{{item.comprehensive_index}} 分</text>
+            </view>
+          </view>
+          <view class="bar-bg">
+            <view class="bar-fill" style="width: {{item.comprehensive_index}}%;"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 多维趋势图：总部维度/指数/整改率随时间变化 -->
+    <view class="section">
+      <view class="section-title">多维趋势</view>
+      <!-- 维度平均评分（菜品/性价比/安全/卫生/服务/环境） -->
+      <view class="chart-block" wx:if="{{trendMonths.length}}">
+        <ec-canvas
+          id="trendDimensionsChart"
+          canvas-id="trendDimensionsChart"
+          ec="{{ecTrendDimensions}}"
+          disable-scroll="true"
+        ></ec-canvas>
+      </view>
+      <!-- 服务韧性指数随时间变化 -->
+      <view class="chart-block" wx:if="{{trendMonths.length}}">
+        <ec-canvas
+          id="trendResilienceChart"
+          canvas-id="trendResilienceChart"
+          ec="{{ecTrendResilience}}"
+          disable-scroll="true"
+        ></ec-canvas>
+      </view>
+      <!-- 店铺整改及时率随时间变化 -->
+      <view class="chart-block" wx:if="{{trendMonths.length}}">
+        <ec-canvas
+          id="trendTimelyChart"
+          canvas-id="trendTimelyChart"
+          ec="{{ecTrendTimely}}"
+          disable-scroll="true"
+        ></ec-canvas>
+      </view>
+    </view>
+
+  <view class="tab-bar">
+    <view class="tab-item" data-url="/pages/headquarters/index" bindtap="goTab">首页</view>
+    <view class="tab-item" data-url="/pages/headquarters/store" bindtap="goTab">店铺</view>
+    <view class="tab-item" data-url="/pages/headquarters/task" bindtap="goTab">任务</view>
+    <view class="tab-item" data-url="/pages/headquarters/manager" bindtap="goTab">店长</view>
+    <view class="tab-item active" data-url="/pages/headquarters/stats" bindtap="goTab">总部</view>
+  </view>
+</view>

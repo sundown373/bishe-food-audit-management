@@ -1,0 +1,25 @@
+.page { min-height: 100vh; background: #f5f6fa; padding-bottom: 120rpx; }
+.header { background: #fff; padding: 28rpx 24rpx; border-bottom: 1rpx solid #eee; }
+.title { font-size: 36rpx; font-weight: bold; color: #333; }
+.loading-wrap { padding: 80rpx; text-align: center; color: #999; font-size: 28rpx; }
+.profile-card { background: linear-gradient(135deg, #07c160 0%, #06ad56 100%); margin: 24rpx; padding: 40rpx 24rpx; border-radius: 16rpx; display: flex; align-items: center; gap: 24rpx; }
+.avatar { width: 120rpx; height: 120rpx; border-radius: 50%; background: #fff; }
+.nickname { font-size: 32rpx; font-weight: bold; color: #fff; }
+.role, .meta { display: block; font-size: 26rpx; color: rgba(255,255,255,0.9); margin-top: 8rpx; }
+.edit-bar { padding: 0 24rpx 16rpx; }
+.btn-edit { font-size: 28rpx; color: #07c160; background: #fff; border: 1rpx solid #07c160; border-radius: 12rpx; }
+.entry-row { display: flex; align-items: center; justify-content: space-between; padding: 28rpx 24rpx; margin: 0 24rpx 16rpx; background: #fff; border-radius: 16rpx; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06); }
+.entry-label { font-size: 30rpx; color: #333; }
+.entry-arrow { font-size: 32rpx; color: #999; }
+.section { background: #fff; margin: 0 24rpx 24rpx; border-radius: 16rpx; overflow: hidden; box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06); }
+.section-title { font-size: 28rpx; font-weight: bold; color: #333; padding: 24rpx 24rpx 12rpx; border-bottom: 1rpx solid #f0f0f0; }
+.row { display: flex; align-items: center; padding: 24rpx; border-bottom: 1rpx solid #f0f0f0; }
+.row:last-child { border-bottom: none; }
+.label { font-size: 28rpx; color: #666; width: 200rpx; flex-shrink: 0; }
+.value { flex: 1; font-size: 28rpx; color: #333; word-break: break-all; }
+.arrow { font-size: 24rpx; color: #999; }
+.logout-wrap { padding: 48rpx 24rpx; }
+.btn-logout { width: 100%; font-size: 28rpx; color: #ff4d4f; background: #fff; border: 1rpx solid #ff4d4f; border-radius: 12rpx; }
+.tab-bar { position: fixed; bottom: 0; left: 0; right: 0; height: 100rpx; background: #fff; display: flex; align-items: center; justify-content: space-around; border-top: 1rpx solid #eee; padding-bottom: env(safe-area-inset-bottom); }
+.tab-bar .tab-item { font-size: 24rpx; color: #999; }
+.tab-bar .tab-item.active { color: #07c160; font-weight: bold; }

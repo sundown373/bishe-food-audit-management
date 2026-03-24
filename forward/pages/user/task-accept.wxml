@@ -1,0 +1,40 @@
+<view class="page">
+  <view class="header">
+    <text class="title">接取任务</text>
+    <view class="search-row">
+      <input
+        class="search-input"
+        placeholder="搜索任务或店铺"
+        value="{{searchText}}"
+        bindinput="onSearchInput"
+      />
+      <text class="search-clear" wx:if="{{searchText}}" bindtap="clearSearch">清空</text>
+    </view>
+    <view class="filter-row">
+      <picker mode="selector" range="{{statusOptions}}" range-key="label" value="{{statusIndex}}" bindchange="onStatusChange">
+        <view class="filter-pill">状态：{{statusOptions[statusIndex].label}}</view>
+      </picker>
+      <view class="advanced-toggle" bindtap="toggleAdvanced">
+        <text class="advanced-text">{{showAdvanced ? '收起特殊筛选' : '展开特殊筛选'}}</text>
+      </view>
+    </view>
+    <view class="advanced-row" wx:if="{{showAdvanced}}">
+      <text class="advanced-tip">特殊筛选（距离、菜系偏好等）后续可在此扩展</text>
+    </view>
+  </view>
+  <view class="list-wrap">
+    <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+    <view class="empty-tip" wx:elif="{{empty}}">暂无可接任务</view>
+    <block wx:for="{{displayList}}" wx:key="id">
+      <view class="card" data-id="{{item.id}}" bindtap="goDetail">
+        <view class="card-name">{{item.title}}</view>
+        <text class="card-meta" wx:if="{{item.store_name}}">店铺：{{item.store_name}}</text>
+        <text class="card-meta">奖励：¥{{item.reward_amount}}</text>
+        <text class="card-meta" wx:if="{{item.deadline}}">截止：{{item.deadline}}</text>
+        <text class="card-meta" wx:if="{{item.distance_km != null}}">距离：{{item.distance_km}} km</text>
+        <text class="card-meta" wx:if="{{item.cuisine_match_count}}">兴趣匹配标签数：{{item.cuisine_match_count}}</text>
+      </view>
+    </block>
+  </view>
+</view>
+

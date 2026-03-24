@@ -1,0 +1,67 @@
+<view class="page">
+  <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+  <view class="content" wx:elif="{{task && submission}}">
+    <view class="section">
+      <view class="section-title">任务信息</view>
+      <view class="info-row"><text class="label">任务</text><text class="val">{{task.title}}</text></view>
+      <view class="info-row" wx:if="{{task.store_name}}"><text class="label">店铺</text><text class="val">{{task.store_name}}</text></view>
+      <view class="info-row" wx:if="{{task.deadline}}"><text class="label">截止</text><text class="val">{{task.deadlineText}}</text></view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">用户提交</view>
+      <view class="info-row"><text class="label">用户ID</text><text class="val">{{submission.user_id}}</text></view>
+      <view class="info-row" wx:if="{{submission.user_comment}}"><text class="label">主观点评</text><text class="val desc">{{submission.user_comment}}</text></view>
+      <view class="rating-block" wx:if="{{userRatingRows.length}}">
+        <text class="label">问卷评分</text>
+        <view class="dim-list" wx:for="{{userRatingRows}}" wx:key="key">{{item.label}}：{{item.score}}星</view>
+      </view>
+      <view class="imgs" wx:if="{{submission.image_urls && submission.image_urls.length}}">
+        <image wx:for="{{submission.image_urls}}" wx:key="*this" wx:for-item="url" class="thumb" src="{{url}}" mode="aspectFill"/>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">AI 评测</view>
+      <view class="ai-score" wx:if="{{submission.ai_score != null}}">综合分：{{submission.ai_score}} 分</view>
+      <view class="ai-summary" wx:if="{{submission.ai_analysis_summary}}">{{submission.ai_analysis_summary}}</view>
+      <view class="ai-dims" wx:if="{{aiDimensions.length}}">
+        <view class="dim-title">多维度评分</view>
+        <view class="dim-row" wx:for="{{aiDimensions}}" wx:key="key">
+          <text class="dim-name">{{item.label}}</text>
+          <text class="dim-score">{{item.score}} 星</text>
+          <text class="dim-comment" wx:if="{{item.comment}}">{{item.comment}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section form" wx:if="{{canReview}}">
+      <view class="section-title">对店铺操作</view>
+      <view class="field">
+        <text class="field-label">发给店铺的消息（可选）</text>
+        <textarea class="textarea" placeholder="可填写整改要求或说明" value="{{messageToStore}}" bindinput="onMessageInput"/>
+      </view>
+      <view class="field">
+        <text class="field-label">店铺状态</text>
+        <view class="rectify-options">
+          <view class="opt {{storeRectificationType === 'none' ? 'active' : ''}}" data-type="none" bindtap="onRectifyTap">无需整改</view>
+          <view class="opt {{storeRectificationType === 'operating_rectify' ? 'active' : ''}}" data-type="operating_rectify" bindtap="onRectifyTap">营业整改</view>
+          <view class="opt {{storeRectificationType === 'closed_rectify' ? 'active' : ''}}" data-type="closed_rectify" bindtap="onRectifyTap">停业整改</view>
+        </view>
+      </view>
+      <view class="field">
+        <text class="field-label">对用户暗访效果点评（可选，1-5星，影响用户星级）</text>
+        <view class="stars">
+          <text class="star {{userStar >= n ? 'active' : ''}}" wx:for="{{[1,2,3,4,5]}}" wx:key="*this" wx:for-item="n" data-n="{{n}}" bindtap="onStarTap">★</text>
+        </view>
+      </view>
+      <button class="btn-submit" bindtap="submit" disabled="{{submitting}}">
+        {{submitting ? '提交中...' : (hasHqReview ? '重新审核' : '提交审核')}}
+      </button>
+    </view>
+    <view class="section" wx:else>
+      <view class="section-title">审核状态</view>
+      <view class="info-row"><text class="val">该任务已完成，当前页面不支持重新审核。</text></view>
+    </view>
+  </view>
+</view>

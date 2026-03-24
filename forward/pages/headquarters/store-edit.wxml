@@ -1,0 +1,171 @@
+<view class="page">
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+
+  <view class="form" wx:else>
+    <view class="section" wx:if="{{!isManagerEdit}}">
+      <view class="section-title">基础信息</view>
+      <view class="field">
+        <text class="label">店铺名称</text>
+        <input class="input" placeholder="请输入店铺名称" value="{{name}}" bindinput="onNameInput" />
+      </view>
+      <view class="field">
+        <text class="label">位置</text>
+        <view class="location-row">
+          <view class="btn-location" bindtap="chooseLocation">{{hasLocation ? '重新选择位置' : '在地图上选择位置'}}</view>
+        </view>
+        <view class="location-tip" wx:if="{{hasLocation}}">已选：经度 {{longitude}}，纬度 {{latitude}}</view>
+      </view>
+      <view class="field">
+        <text class="label">地址</text>
+        <input class="input" placeholder="选点后自动填入，也可手动输入" value="{{address}}" bindinput="onAddressInput" />
+      </view>
+      <view class="field">
+        <text class="label">详细地址</text>
+        <input class="input" placeholder="选点后自动填入，可修改补充楼栋/楼层/门牌" value="{{detail_address}}" bindinput="onDetailAddressInput" />
+      </view>
+      <view class="field">
+        <text class="label">联系电话</text>
+        <input class="input" type="number" placeholder="选填" value="{{phone}}" bindinput="onPhoneInput" />
+      </view>
+      <view class="field">
+        <text class="label">店铺描述</text>
+        <textarea class="textarea" placeholder="选填" value="{{description}}" bindinput="onDescriptionInput" maxlength="500" />
+      </view>
+    </view>
+
+    <view class="section" wx:if="{{isManagerEdit}}">
+      <view class="section-title">可编辑信息（店长权限）</view>
+      <view class="field">
+        <text class="label">位置</text>
+        <view class="location-row">
+          <view class="btn-location" bindtap="chooseLocation">{{hasLocation ? '重新选择位置' : '在地图上选择位置'}}</view>
+        </view>
+        <view class="location-tip" wx:if="{{hasLocation}}">已选：经度 {{longitude}}，纬度 {{latitude}}</view>
+      </view>
+      <view class="field">
+        <text class="label">地址</text>
+        <input class="input" placeholder="选点后自动填入，也可手动输入" value="{{address}}" bindinput="onAddressInput" />
+      </view>
+      <view class="field">
+        <text class="label">详细地址</text>
+        <input class="input" placeholder="选点后自动填入，可修改补充楼栋/楼层/门牌" value="{{detail_address}}" bindinput="onDetailAddressInput" />
+      </view>
+      <view class="field">
+        <text class="label">联系电话</text>
+        <input class="input" type="number" placeholder="选填" value="{{phone}}" bindinput="onPhoneInput" />
+      </view>
+      <view class="field">
+        <text class="label">店铺描述</text>
+        <textarea class="textarea" placeholder="选填" value="{{description}}" bindinput="onDescriptionInput" maxlength="500" />
+      </view>
+    </view>
+
+    <view class="section" wx:if="{{!isManagerEdit}}">
+      <view class="section-title">营业时间段</view>
+      <view class="field">
+        <text class="label">营业日</text>
+        <view class="weekday-row">
+          <view class="weekday-item {{item.selected ? 'selected' : ''}}" wx:for="{{weekdays}}" wx:key="key" data-index="{{index}}" bindtap="onWeekdayTap">{{item.label}}</view>
+        </view>
+      </view>
+      <view class="field">
+        <text class="label">开始时间</text>
+        <picker mode="time" value="{{openTime}}" bindchange="onOpenTimeChange">
+          <view class="picker-row">{{openTime || '选择开始时间'}}</view>
+        </picker>
+      </view>
+      <view class="field">
+        <text class="label">结束时间</text>
+        <picker mode="time" value="{{closeTime}}" bindchange="onCloseTimeChange">
+          <view class="picker-row">{{closeTime || '选择结束时间'}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="section" wx:if="{{!isManagerEdit}}">
+      <view class="section-header" bindtap="toggleCuisineTypePanel">
+        <text class="section-title">菜系</text>
+        <text class="section-arrow">{{showCuisineTypePanel ? '▲' : '▼'}}</text>
+      </view>
+      <view class="field" wx:if="{{showCuisineTypePanel}}">
+        <view class="tag-list">
+          <view
+            class="tag {{item.selected ? 'selected' : ''}}"
+            wx:for="{{cuisineTypeOptions}}"
+            wx:key="value"
+            data-value="{{item.value}}"
+            bindtap="onCuisineTypeTagTap"
+          >
+            {{item.label}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section" wx:if="{{!isManagerEdit}}">
+      <view class="section-header" bindtap="toggleFlavorPanel">
+        <text class="section-title">口味</text>
+        <text class="section-arrow">{{showFlavorPanel ? '▲' : '▼'}}</text>
+      </view>
+      <view class="field" wx:if="{{showFlavorPanel}}">
+        <view class="tag-list">
+          <view
+            class="tag {{item.selected ? 'selected' : ''}}"
+            wx:for="{{flavorOptions}}"
+            wx:key="value"
+            data-value="{{item.value}}"
+            bindtap="onFlavorTagTap"
+          >
+            {{item.label}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section" wx:if="{{!isManagerEdit}}">
+      <view class="section-title">特色菜</view>
+      <view class="field">
+        <view class="dish-list" wx:if="{{signatureDishes.length > 0}}">
+          <view class="dish-item" wx:for="{{signatureDishes}}" wx:key="*this">
+            <text class="dish-name">{{item}}</text>
+            <text class="dish-remove" data-index="{{index}}" bindtap="removeDish">×</text>
+          </view>
+        </view>
+        <view class="input-row">
+          <input class="input flex" placeholder="输入菜名后点确认" value="{{dishInput}}" bindinput="onDishInput" bindconfirm="confirmDish" />
+          <button class="btn-add" type="default" size="mini" bindtap="confirmDish">确认</button>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">营业状态</view>
+      <picker mode="selector" range="{{statusList}}" range-key="label" value="{{statusIndex}}" bindchange="onStatusChange">
+        <view class="picker-row">
+          <text class="picker-label">当前：{{statusList[statusIndex].label}}</text>
+          <text class="picker-arrow">选择 ▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="section" wx:if="{{!isManagerEdit}}">
+      <view class="section-title">店铺图片</view>
+      <view class="images-wrap">
+        <block wx:if="{{imageUrls.length > 0}}">
+          <view class="img-item" wx:for="{{imageUrls}}" wx:key="*this">
+            <image class="thumb" src="{{item}}" mode="aspectFill" />
+            <text class="btn-remove" data-index="{{index}}" bindtap="removeImage">删除</text>
+          </view>
+        </block>
+        <view class="img-tip" wx:else>暂无图片，删除后保存生效</view>
+      </view>
+    </view>
+
+    <view class="btn-row">
+      <button class="btn btn-primary" bindtap="submit">保存修改</button>
+    </view>
+    <view class="btn-row btn-row-secondary" wx:if="{{!isManagerEdit}}">
+      <button class="btn btn-delete" bindtap="deleteStore">删除店铺</button>
+    </view>
+  </view>
+</view>

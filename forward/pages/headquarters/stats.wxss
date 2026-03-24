@@ -1,0 +1,244 @@
+.page {
+  min-height: 100vh;
+  background: #f5f6fa;
+  padding-bottom: 120rpx;
+}
+
+.page > .section {
+  margin: 24rpx;
+}
+
+.section {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx 24rpx 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.05);
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.section-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.btn-refresh {
+  font-size: 26rpx;
+  color: #1989fa;
+  background: transparent;
+  padding: 8rpx 20rpx;
+  margin: 0;
+  line-height: 1.4;
+}
+.btn-refresh::after {
+  border: none;
+}
+
+.cards {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 16rpx;
+}
+
+.cards.small {
+  flex-wrap: wrap;
+}
+
+.card {
+  flex: 1;
+  background: #f9f9f9;
+  border-radius: 12rpx;
+  padding: 20rpx 16rpx;
+  text-align: center;
+}
+
+.card.small {
+  width: calc(50% - 10rpx);
+}
+
+.card-num {
+  display: block;
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 4rpx;
+}
+
+.card-label {
+  font-size: 22rpx;
+  color: #777;
+}
+
+.pending-pill {
+  margin-top: 8rpx;
+  align-self: flex-start;
+  padding: 8rpx 16rpx;
+  border-radius: 24rpx;
+  background: #fff4f4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.pill-label {
+  font-size: 24rpx;
+  color: #cf1322;
+}
+
+.pill-num {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #cf1322;
+}
+
+.month-input {
+  flex-shrink: 0;
+}
+
+.month-field {
+  width: 200rpx;
+  height: 60rpx;
+  padding: 0 16rpx;
+  border-radius: 30rpx;
+  border: 1rpx solid #ddd;
+  font-size: 24rpx;
+  background: #fafafa;
+}
+
+.resilience-summary {
+  margin-bottom: 16rpx;
+}
+
+.summary-main {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 4rpx;
+}
+
+.summary-sub {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.placeholder {
+  padding: 20rpx 0;
+}
+
+.hint {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.toplist {
+  margin-top: 8rpx;
+}
+
+.top-row {
+  margin-bottom: 12rpx;
+}
+
+.top-meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4rpx;
+}
+
+.top-rank {
+  width: 40rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #1890ff;
+}
+
+.top-name-col {
+  flex: 1;
+}
+
+.top-name {
+  display: block;
+  font-size: 26rpx;
+  color: #333;
+}
+
+.top-score {
+  font-size: 22rpx;
+  color: #666;
+}
+
+.bar-bg {
+  width: 100%;
+  height: 12rpx;
+  border-radius: 8rpx;
+  background: #f0f0f0;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #52c41a 0%, #1890ff 100%);
+}
+
+.chart-placeholder {
+  margin-top: 8rpx;
+  padding: 24rpx 20rpx;
+  border-radius: 12rpx;
+  border: 1rpx dashed #d9d9d9;
+  background: #fafafa;
+}
+
+.chart-title {
+  display: block;
+  font-size: 26rpx;
+  color: #333;
+  margin-bottom: 4rpx;
+}
+
+.chart-hint {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.chart-block {
+  margin-top: 16rpx;
+  width: 100%;
+  height: 360rpx;
+}
+
+.chart-block ec-canvas,
+.chart-block .ec-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100rpx;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  border-top: 1rpx solid #eee;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.tab-item {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.tab-item.active {
+  color: #07c160;
+  font-weight: bold;
+}

@@ -1,0 +1,96 @@
+<view class="page">
+  <view class="header">
+    <text class="title">匿名众测</text>
+    <view class="user-row">
+      <image class="avatar" src="{{userInfo.avatar_url || '/images/bg.png'}}" mode="aspectFill" />
+      <text class="nickname">{{userInfo.nickname || '用户'}}</text>
+    </view>
+  </view>
+
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+
+  <view class="content" wx:else>
+    <view class="cards">
+      <view class="card">
+        <text class="card-num">{{couponsCount}}</text>
+        <text class="card-label">优惠券数</text>
+      </view>
+      <view class="card">
+        <text class="card-num">{{myTasksCount}}</text>
+        <text class="card-label">我的任务数</text>
+      </view>
+    </view>
+
+    <view class="section-title">快捷操作</view>
+    <view class="actions">
+      <view class="action-row">
+        <view class="action-item action-half" bindtap="goCoupon">
+          <text class="action-icon">🎟</text>
+          <text class="action-text">卡券</text>
+        </view>
+        <view class="action-item action-half" bindtap="goTask">
+          <text class="action-icon">📋</text>
+          <text class="action-text">任务</text>
+        </view>
+      </view>
+      <view class="action-row">
+        <view class="action-item action-half" bindtap="goFeedback">
+          <text class="action-icon">💬</text>
+          <text class="action-text">点评</text>
+        </view>
+        <view class="action-item action-half" bindtap="goProfile">
+          <text class="action-icon">👤</text>
+          <text class="action-text">个人</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-head">
+      <text class="section-title">当前任务</text>
+      <text class="section-more" bindtap="goTask">全部 ›</text>
+    </view>
+    <view class="empty-tip" wx:if="{{!currentTasks.length}}">暂无未完成任务</view>
+    <view
+      class="task-card"
+      wx:for="{{currentTasks}}"
+      wx:key="task_acceptance_id"
+      data-id="{{item.id}}"
+      data-task-acceptance-id="{{item.task_acceptance_id}}"
+      data-submission-status="{{item.submission_status}}"
+      bindtap="goTaskDetail"
+    >
+      <text class="task-title">{{item.title}}</text>
+      <text class="task-meta">阶段：{{item.stage_name}}</text>
+      <text class="task-meta">接单时间：{{item.created_text}}</text>
+    </view>
+
+    <view class="section-head">
+      <text class="section-title">我的店铺点评</text>
+      <text class="section-more" bindtap="goFeedback">全部 ›</text>
+    </view>
+    <view class="empty-tip" wx:if="{{!recentFeedbacks.length}}">暂无点评</view>
+    <view
+      class="feedback-card"
+      wx:for="{{recentFeedbacks}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="goFeedbackDetail"
+    >
+      <view class="fb-head">
+        <text class="fb-store">{{item.store_name}}</text>
+        <text class="fb-rating" wx:if="{{item.rating != null}}">{{item.rating}} 星</text>
+      </view>
+      <text class="fb-address">位置：{{item.store_address}}</text>
+      <text class="fb-content">{{item.content}}</text>
+    </view>
+  </view>
+
+  <view class="tab-bar">
+    <view class="tab-item active" data-url="/pages/user/index" bindtap="goTab">首页</view>
+    <view class="tab-item" data-url="/pages/user/task" bindtap="goTab">任务</view>
+    <view class="tab-item" data-url="/pages/user/feedback" bindtap="goTab">点评</view>
+    <view class="tab-item" data-url="/pages/user/profile" bindtap="goTab">个人</view>
+  </view>
+</view>

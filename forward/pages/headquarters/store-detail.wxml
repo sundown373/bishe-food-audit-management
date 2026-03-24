@@ -1,0 +1,135 @@
+<view class="page">
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+
+  <view class="content" wx:elif="{{store}}">
+    <view class="header-row">
+      <text class="store-name">{{store.name}}</text>
+      <view class="header-actions">
+        <text class="link" bindtap="onEdit">编辑</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">营业状态</view>
+      <picker mode="selector" range="{{statusList}}" range-key="label" value="{{statusIndex}}" bindchange="onStatusChange">
+        <view class="status-picker-row">
+          <text class="status-picker-label">当前：{{statusList[statusIndex].label}}</text>
+          <text class="status-picker-arrow">选择 ▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="section">
+      <view class="section-title">店长</view>
+      <view class="manager-row">
+        <text class="manager-text">{{managerText}}</text>
+        <text class="btn-link" wx:if="{{showAssignManager}}" bindtap="onAssignManager">指派</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">店铺图片</view>
+      <view class="images-wrap">
+        <block wx:if="{{imageUrls && imageUrls.length > 0}}">
+          <image wx:for="{{imageUrls}}" wx:key="*this" class="store-img" src="{{item}}" mode="aspectFill" />
+        </block>
+        <block wx:else>
+          <image class="store-img single" src="{{defaultImage}}" mode="aspectFill" />
+          <text class="placeholder-tip">暂无上传图片，默认展示</text>
+        </block>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">店铺信息</view>
+      <view class="info-row"><text class="label">地址</text><text class="val">{{store.address}}</text></view>
+      <view class="info-row" wx:if="{{store.detail_address}}"><text class="label">详细地址</text><text class="val">{{store.detail_address}}</text></view>
+      <view class="info-row" wx:if="{{store.phone}}"><text class="label">电话</text><text class="val">{{store.phone}}</text></view>
+      <view class="info-row"><text class="label">状态</text><text class="val">{{statusLabel}}</text></view>
+      <view class="info-row" wx:if="{{store.business_hours}}"><text class="label">营业时间</text><text class="val">{{store.business_hours}}</text></view>
+      <view class="info-row" wx:if="{{cuisineText}}"><text class="label">菜系/口味</text><text class="val">{{cuisineText}}</text></view>
+      <view class="info-row" wx:if="{{signatureDishesText}}"><text class="label">特色菜</text><text class="val">{{signatureDishesText}}</text></view>
+      <view class="info-row" wx:if="{{store.description}}"><text class="label">描述</text><text class="val">{{store.description}}</text></view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">服务韧性指数</view>
+      <view class="chart-placeholder" wx:if="{{resilienceHistory.length === 0}}">
+        <text class="placeholder-desc">暂无数据，计算后将在此展示趋势</text>
+        <text class="placeholder-note">可接入 echarts 做折线图（见说明）</text>
+      </view>
+      <view class="resilience-list" wx:else>
+        <view class="resilience-item" wx:for="{{resilienceHistory}}" wx:key="id">
+          <text class="month">{{item.calculation_month}}</text>
+          <text class="index">综合 {{item.comprehensive_index}} 分</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">门店动态与监控</view>
+      <view class="chart-placeholder" wx:if="{{!trendMonths.length}}">
+        <text class="placeholder-desc">暂无趋势数据（需有暗访提交与AI分析）</text>
+      </view>
+      <block wx:else>
+        <view class="chart-block">
+          <ec-canvas id="storeDimChart" canvas-id="storeDimChart" ec="{{ecStoreDims}}" disable-scroll="true"></ec-canvas>
+        </view>
+        <view class="chart-row">
+          <view class="chart-block half">
+            <ec-canvas id="storeResChart" canvas-id="storeResChart" ec="{{ecStoreRes}}" disable-scroll="true"></ec-canvas>
+          </view>
+          <view class="chart-block half">
+            <ec-canvas id="storeTimelyChart" canvas-id="storeTimelyChart" ec="{{ecStoreTimely}}" disable-scroll="true"></ec-canvas>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <view class="section">
+      <view class="section-title">相关任务</view>
+      <view class="mini-empty" wx:if="{{roleType!==3 && (!taskList || taskList.length===0)}}">暂无相关任务</view>
+      <view class="mini-empty" wx:if="{{roleType===3 && (!rectifyTaskList || rectifyTaskList.length===0)}}">暂无需整改任务</view>
+      <scroll-view class="mini-scroll" scroll-y="true" wx:if="{{roleType!==3 && taskList && taskList.length}}">
+        <view class="mini-card" wx:for="{{taskList}}" wx:key="id" data-id="{{item.id}}" bindtap="goTaskDetail">
+          <text class="mini-title">{{item.title}}</text>
+          <text class="mini-sub" wx:if="{{item.deadline}}">截止：{{item.deadline.slice(0,16).replace('T',' ')}}</text>
+          <text class="mini-sub">接单人数：{{item.acceptance_count || 0}}</text>
+          <text class="mini-sub">任务状态：{{item.status_text}}</text>
+        </view>
+      </scroll-view>
+      <scroll-view class="mini-scroll" scroll-y="true" wx:if="{{roleType===3 && rectifyTaskList && rectifyTaskList.length}}">
+        <view
+          class="mini-card warn"
+          wx:for="{{rectifyTaskList}}"
+          wx:key="submission_id"
+          data-submission-id="{{item.submission_id}}"
+          data-task-id="{{item.task_id}}"
+          bindtap="goRectifyDetail"
+        >
+          <text class="mini-title">{{item.task_title}}</text>
+          <text class="mini-sub">总部审核结果：{{item.hq_review_result_text || '需整改'}}</text>
+          <text class="mini-sub" wx:if="{{item.appeal_status_text}}">申诉结果：{{item.appeal_status_text}}</text>
+        </view>
+      </scroll-view>
+
+      <view class="section-split"></view>
+      <view class="section-title">相关点评</view>
+      <view class="mini-empty" wx:if="{{!feedbackList || feedbackList.length===0}}">暂无点评</view>
+      <scroll-view class="mini-scroll" scroll-y="true" wx:if="{{feedbackList && feedbackList.length}}">
+        <view class="mini-card" wx:for="{{feedbackList}}" wx:key="id" data-id="{{item.id}}" bindtap="goFeedbackDetail">
+          <view class="mini-head">
+            <image class="mini-avatar" src="{{item.user_avatar_url || '/images/bg.png'}}" mode="aspectFill" />
+            <view class="mini-head-info">
+              <text class="mini-title">{{item.user_nickname || ('用户 ' + item.user_id)}}</text>
+              <text class="mini-sub">评分：{{item.rating}} 星</text>
+            </view>
+          </view>
+          <text class="mini-content">{{item.content}}</text>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <view class="hint" wx:else>店铺不存在</view>
+</view>

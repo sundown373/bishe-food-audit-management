@@ -1,0 +1,69 @@
+<view class="page">
+  <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+  <view class="content" wx:elif="{{detail}}">
+    <view class="card msg-card">
+      <view class="msg-title">{{detail.title}}</view>
+      <view class="msg-time">{{detail.created_at_display}}</view>
+      <text class="msg-content" wx:if="{{detail.content}}">{{detail.content}}</text>
+    </view>
+
+    <block wx:if="{{detail.submission_detail && detail.submission_detail.submission}}">
+      <view class="card section">
+        <view class="section-title">暗访提交</view>
+        <view class="info-row" wx:if="{{detail.submission_detail.task}}">
+          <text class="label">任务</text><text class="val">{{detail.submission_detail.task.title}}</text>
+        </view>
+        <view class="info-row" wx:if="{{detail.submission_detail.task && detail.submission_detail.task.store_name}}">
+          <text class="label">店铺</text><text class="val">{{detail.submission_detail.task.store_name}}</text>
+        </view>
+        <view class="info-row" wx:if="{{detail.submission_detail.submission.user_comment}}">
+          <text class="label">用户点评</text><text class="val desc">{{detail.submission_detail.submission.user_comment}}</text>
+        </view>
+        <view class="info-row" wx:if="{{detail.submission_detail.submission.rating_overall != null}}">
+          <text class="label">用户评分</text><text class="val">{{detail.submission_detail.submission.rating_overall}} 星</text>
+        </view>
+        <view class="imgs" wx:if="{{detail.submission_detail.submission.image_urls && detail.submission_detail.submission.image_urls.length}}">
+          <image wx:for="{{detail.submission_detail.submission.image_urls}}" wx:key="*this" class="thumb" src="{{item}}" mode="aspectFill"/>
+        </view>
+      </view>
+
+      <view class="card section" wx:if="{{detail.submission_detail.submission.ai_analysis_summary}}">
+        <view class="section-title">AI 点评</view>
+        <view class="ai-score" wx:if="{{detail.submission_detail.submission.ai_score != null}}">综合分：{{detail.submission_detail.submission.ai_score}} 分</view>
+        <text class="ai-summary">{{detail.submission_detail.submission.ai_analysis_summary}}</text>
+      </view>
+
+      <view class="card section" wx:if="{{detail.submission_detail.submission.ai_dimensions && detail.submission_detail.submission.ai_dimensions.length}}">
+        <view class="section-title">AI 分析</view>
+        <view class="info-row">
+          <text class="label">维度评分</text>
+        </view>
+        <view wx:for="{{detail.submission_detail.submission.ai_dimensions}}" wx:key="key" class="info-row">
+          <text class="label">{{item.label}}</text>
+          <text class="val">{{item.score}} 分 {{item.comment}}</text>
+        </view>
+      </view>
+
+      <view class="card section" wx:if="{{detail.hqReview}}">
+        <view class="section-title">总部点评</view>
+        <view class="info-row" wx:if="{{detail.hqReview.content}}">
+          <text class="val desc">{{detail.hqReview.content}}</text>
+        </view>
+        <view class="info-row" wx:if="{{detail.hqReview.rectification_standard}}">
+          <text class="label">整改标准</text><text class="val desc">{{detail.hqReview.rectification_standard}}</text>
+        </view>
+        <view class="info-row" wx:if="{{detail.rectifyTypeText}}">
+          <text class="label">整改类型</text><text class="val">{{detail.rectifyTypeText}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">审核结果</text><text class="val">{{detail.hqReviewStatusText}}</text>
+        </view>
+      </view>
+    </block>
+
+    <view class="card actions" wx:if="{{detail.type === 'rectify' && detail.task_submission_id}}">
+      <button class="btn btn-rectify" bindtap="goRectify">提交整改</button>
+      <button class="btn btn-appeal" bindtap="goAppeal">申诉</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,30 @@
+<view class="page">
+  <view class="header">
+    <text class="title">第三方管理</text>
+    <button class="btn-apply" size="mini" bindtap="goApply">申请</button>
+  </view>
+
+  <view class="search-row">
+    <input class="search-input" placeholder="昵称或手机号" value="{{keyword}}" bindinput="onKeywordInput" />
+    <button class="search-btn" bindtap="onSearch">搜索</button>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+  <view class="empty" wx:elif="{{empty}}">暂无第三方质检账号</view>
+  <view class="list" wx:else>
+    <view class="card" wx:for="{{list}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <view class="card-head">
+        <image class="avatar" src="{{item.avatar_url || '/images/bg.png'}}" mode="aspectFill" />
+        <view class="info">
+          <text class="name">{{item.nickname || '未设置昵称'}}</text>
+          <text class="meta" wx:if="{{item.phone}}">电话：{{item.phone}}</text>
+          <text class="meta" wx:if="{{item.address}}">地址：{{item.address}}</text>
+        </view>
+      </view>
+      <view class="card-foot" wx:if="{{item.created_at}}">
+        <text class="meta">注册时间：{{item.created_at.slice(0,16).replace('T',' ')}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+

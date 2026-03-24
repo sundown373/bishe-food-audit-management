@@ -1,0 +1,116 @@
+<view class="page">
+  <!-- 顶部：标题 + 新增店铺 -->
+  <view class="header">
+    <text class="title">店铺管理</text>
+    <view class="btn-add" bindtap="goAdd">+ 新增店铺</view>
+  </view>
+
+  <!-- 搜索区：第一行输入，第二行筛选+按钮 -->
+  <view class="search-wrap">
+    <view class="search-row-input">
+      <input
+        class="search-input"
+        placeholder="输入店名或地址"
+        value="{{keyword}}"
+        bindinput="onKeywordInput"
+      />
+    </view>
+    <view class="search-row-actions">
+      <picker
+        class="filter-picker"
+        mode="selector"
+        range="{{statusOptions}}"
+        range-key="label"
+        value="{{statusFilterIndex}}"
+        bindchange="onFilterChange"
+      >
+        <view class="filter-text">{{statusOptions[statusFilterIndex].label}}</view>
+      </picker>
+      <view class="filter-picker filter-picker-region" bindtap="openRegionPopup">
+        <view class="filter-text">{{selectedRegionLabel}} ▼</view>
+      </view>
+      <picker
+        class="filter-picker"
+        mode="selector"
+        range="{{taskOptions}}"
+        range-key="label"
+        value="{{taskFilterIndex}}"
+        bindchange="onTaskFilterChange"
+      >
+        <view class="filter-text">{{taskOptions[taskFilterIndex].label}}</view>
+      </picker>
+      <button class="search-btn" bindtap="onSearch">搜索</button>
+    </view>
+  </view>
+
+  <!-- 地域选择弹层：一二级列表 -->
+  <view class="region-mask" wx:if="{{regionPopupShow}}" catchtap="closeRegionPopup" />
+  <view class="region-popup" wx:if="{{regionPopupShow}}">
+    <view class="region-popup-head">
+      <text class="region-popup-title">选择地域</text>
+      <text class="region-popup-close" bindtap="closeRegionPopup">关闭</text>
+    </view>
+    <scroll-view class="region-popup-body" scroll-y>
+      <view class="region-row" bindtap="selectRegion" data-value="" data-label="全部">全部</view>
+      <block wx:for="{{provinceList}}" wx:key="name">
+        <block wx:if="{{index > 0}}">
+          <view
+            class="region-row region-province {{regionExpandIndex === index ? 'expanded' : ''}}"
+            bindtap="{{item.cities && item.cities.length ? 'toggleRegionExpand' : 'selectRegion'}}"
+            data-index="{{index}}"
+            data-value="{{item.name}}"
+            data-label="{{item.name}}"
+          >
+            <text>{{item.name}}</text>
+            <text class="region-arrow" wx:if="{{item.cities && item.cities.length}}">{{regionExpandIndex === index ? '▲' : '▼'}}</text>
+          </view>
+          <view
+            wx:if="{{regionExpandIndex === index && item.cities && item.cities.length}}"
+            class="region-children"
+          >
+            <view class="region-row region-child" bindtap="selectRegion" data-value="{{item.name}}" data-label="{{item.name}}">{{item.name}}</view>
+            <view
+              class="region-row region-child"
+              wx:for="{{item.cities}}"
+              wx:for-item="city"
+              bindtap="selectRegion"
+              data-value="{{item.name}}{{city}}"
+              data-label="{{item.name}}{{city}}"
+            >{{item.name}}{{city}}</view>
+          </view>
+        </block>
+      </block>
+    </scroll-view>
+  </view>
+
+  <!-- 列表 -->
+  <view class="list-wrap">
+    <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+    <view class="empty-tip" wx:elif="{{empty}}">暂无店铺，点击上方「新增店铺」添加</view>
+    <block wx:else>
+      <view
+        class="card"
+        wx:for="{{list}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="goDetail"
+      >
+        <view class="card-head">
+          <text class="card-name">{{item.name}}</text>
+          <text class="card-status status-{{item.status}}">{{item.statusLabel}}</text>
+        </view>
+        <text class="card-manager">店长：{{item.manager_nickname || '未指派'}}</text>
+        <text class="card-address" wx:if="{{item.address}}">{{item.address}}</text>
+        <text class="card-phone" wx:if="{{item.phone}}">电话：{{item.phone}}</text>
+      </view>
+    </block>
+  </view>
+
+  <view class="tab-bar">
+    <view class="tab-item" data-url="/pages/headquarters/index" bindtap="goTab">首页</view>
+    <view class="tab-item active" data-url="/pages/headquarters/store" bindtap="goTab">店铺</view>
+    <view class="tab-item" data-url="/pages/headquarters/task" bindtap="goTab">任务</view>
+    <view class="tab-item" data-url="/pages/headquarters/manager" bindtap="goTab">店长</view>
+    <view class="tab-item" data-url="/pages/headquarters/stats" bindtap="goTab">总部</view>
+  </view>
+</view>

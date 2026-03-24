@@ -1,0 +1,51 @@
+<view class="page">
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+  <view class="content" wx:elif="{{detail}}">
+    <view class="card">
+      <view class="section-title">暗访审核需整改</view>
+      <view class="row">
+        <text class="label">店铺</text>
+        <text class="val">{{detail.store_name}}</text>
+      </view>
+      <view class="row">
+        <text class="label">任务</text>
+        <text class="val">{{detail.task_title}}</text>
+      </view>
+      <view class="row" wx:if="{{detail.original_score != null}}">
+        <text class="label">原始评分</text>
+        <text class="val">{{detail.original_score}}</text>
+      </view>
+      <view class="row" wx:if="{{detail.appeal_reason}}">
+        <text class="label">店长申诉</text>
+        <text class="val">{{detail.appeal_reason}}</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">第三方复审资料</view>
+      <view class="field">
+        <text class="label">复查点评</text>
+        <textarea class="textarea" placeholder="请填写复查说明与结果" value="{{content}}" bindinput="onContentInput" maxlength="500"/>
+      </view>
+      <view class="field">
+        <text class="label">复查图片</text>
+        <button class="btn-choose" bindtap="chooseImage">选择图片</button>
+        <view class="imgs" wx:if="{{images && images.length}}">
+          <image wx:for="{{images}}" wx:key="*this" wx:for-item="url" class="thumb" src="{{url}}" mode="aspectFill"/>
+        </view>
+      </view>
+      <view class="field">
+        <text class="label">复查视频（可选）</text>
+        <button class="btn-choose" bindtap="chooseVideo">选择视频</button>
+        <text class="video-tip" wx:if="{{video}}">已选择视频</text>
+      </view>
+      <button class="btn-submit" bindtap="submitReview" disabled="{{submitting}}">{{submitting ? '提交中...' : '提交复审结果'}}</button>
+    </view>
+  </view>
+  <view class="tab-bar">
+    <view class="tab" data-url="/pages/inspector/index" bindtap="goTab">总部</view>
+    <view class="tab active" data-url="/pages/inspector/appeal-list" bindtap="goTab">申诉</view>
+    <view class="tab" data-url="/pages/inspector/profile" bindtap="goTab">个人</view>
+  </view>
+</view>
+

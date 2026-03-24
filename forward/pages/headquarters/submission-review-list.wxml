@@ -1,0 +1,18 @@
+<view class="page">
+  <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+  <view class="content" wx:elif="{{task}}">
+    <view class="header-row">
+      <text class="task-title">{{task.title}}</text>
+      <text class="task-meta">共 {{submissions.length}} 条提交</text>
+    </view>
+    <view class="empty-tip" wx:if="{{submissions.length === 0}}">暂无暗访提交</view>
+    <view class="sub-card" wx:for="{{submissions}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail">
+      <view class="sub-head">
+        <text class="sub-meta">用户 {{item.user_id}} · {{item.createdText}}</text>
+        <text class="sub-status status-{{item.status}}">{{item.statusLabel}}</text>
+      </view>
+      <text class="sub-score" wx:if="{{item.ai_score != null}}">AI 评分：{{item.ai_score}} 分</text>
+      <text class="sub-summary ellipsis" wx:if="{{item.ai_analysis_summary}}">{{item.ai_analysis_summary}}</text>
+    </view>
+  </view>
+</view>

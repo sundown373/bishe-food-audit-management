@@ -1,0 +1,45 @@
+<view class="page">
+  <view class="header">
+    <text class="title">我的任务</text>
+    <view class="search-row">
+      <input
+        class="search-input"
+        placeholder="搜索任务或店铺"
+        value="{{searchText}}"
+        bindinput="onSearchInput"
+      />
+      <text class="search-clear" wx:if="{{searchText}}" bindtap="clearSearch">清空</text>
+    </view>
+    <view class="filter-row">
+      <picker mode="selector" range="{{statusOptions}}" range-key="label" value="{{statusIndex}}" bindchange="onStatusChange">
+        <view class="filter-pill">阶段：{{statusOptions[statusIndex].label}}</view>
+      </picker>
+      <button class="btn-accept" size="mini" bindtap="goAcceptPage">接取任务</button>
+    </view>
+  </view>
+  <view class="list-wrap">
+    <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+    <view class="empty-tip" wx:elif="{{empty}}">暂无相关任务</view>
+    <block wx:for="{{displayList}}" wx:key="id">
+      <view
+        class="card"
+        data-id="{{item.id}}"
+        data-task-acceptance-id="{{item.task_acceptance_id}}"
+        data-submission-status="{{item.submission_status}}"
+        bindtap="goDetail"
+      >
+        <view class="card-name">{{item.title}}</view>
+        <text class="card-meta" wx:if="{{item.store_name}}">店铺：{{item.store_name}}</text>
+        <text class="card-meta">阶段：{{item.stage_name || '已接单'}}</text>
+        <text class="card-meta" wx:if="{{item.deadline}}">截止：{{item.deadline}}</text>
+        <text class="card-meta">奖励：¥{{item.reward_amount}}</text>
+      </view>
+    </block>
+  </view>
+  <view class="tab-bar">
+    <view class="tab-item" data-url="/pages/user/index" bindtap="goTab">首页</view>
+    <view class="tab-item active" data-url="/pages/user/task" bindtap="goTab">任务</view>
+    <view class="tab-item" data-url="/pages/user/feedback" bindtap="goTab">点评</view>
+    <view class="tab-item" data-url="/pages/user/profile" bindtap="goTab">个人</view>
+  </view>
+</view>

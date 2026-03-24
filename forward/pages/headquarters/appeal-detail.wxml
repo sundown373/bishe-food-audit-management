@@ -1,0 +1,122 @@
+<view class="page">
+  <view class="loading" wx:if="{{loading}}">加载中...</view>
+  <view class="content" wx:elif="{{detail}}">
+    <view class="card">
+      <view class="section-title">任务信息</view>
+      <view class="row">
+        <text class="label">店铺</text>
+        <text class="val">{{detail.store_name || '—'}}</text>
+      </view>
+      <view class="row">
+        <text class="label">店长</text>
+        <text class="val">{{detail.manager_nickname || '—'}}</text>
+      </view>
+      <view class="row" wx:if="{{detail.original_score != null}}">
+        <text class="label">原始评分</text>
+        <text class="val">{{detail.original_score}}</text>
+      </view>
+      <view class="row">
+        <text class="label">任务标题</text>
+        <text class="val">{{detail.task_title || '—'}}</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">暗访材料</view>
+      <view class="row" wx:if="{{detail.user_comment}}">
+        <text class="label">用户点评</text>
+        <text class="val">{{detail.user_comment}}</text>
+      </view>
+      <view class="row" wx:if="{{detail.rating_overall != null}}">
+        <text class="label">用户评分</text>
+        <text class="val">{{detail.rating_overall}} 星</text>
+      </view>
+      <view class="imgs" wx:if="{{detail.submission_image_urls && detail.submission_image_urls.length}}">
+        <image wx:for="{{detail.submission_image_urls}}" wx:key="*this" wx:for-item="url" class="thumb" src="{{url}}" mode="aspectFill"/>
+      </view>
+    </view>
+
+    <!-- AI 点评：综合分 + 总评，样式对齐店长端“AI 点评” -->
+    <view class="card" wx:if="{{detail.ai_analysis_summary || detail.ai_score != null}}">
+      <view class="section-title">AI 点评</view>
+      <view class="row" wx:if="{{detail.ai_score != null}}">
+        <text class="label">综合分</text>
+        <text class="val">{{detail.ai_score}} 分</text>
+      </view>
+      <view class="row" wx:if="{{detail.ai_analysis_summary}}">
+        <text class="label">总评</text>
+        <text class="val">{{detail.ai_analysis_summary}}</text>
+      </view>
+    </view>
+
+    <!-- AI 分析：保留当前维度评分明细 -->
+    <view class="card" wx:if="{{detail.ai_dimensions && detail.ai_dimensions.length}}">
+      <view class="section-title">AI 分析</view>
+      <view class="row">
+        <text class="label">维度评分</text>
+      </view>
+      <view>
+        <view class="row" wx:for="{{detail.ai_dimensions}}" wx:key="key">
+          <text class="label">{{item.label}}</text>
+          <text class="val">{{item.score}} 分 {{item.comment}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{detail.hq_review}}">
+      <view class="section-title">总部审核</view>
+      <view class="row" wx:if="{{detail.hq_review.content}}">
+        <text class="label">审核意见</text>
+        <text class="val">{{detail.hq_review.content}}</text>
+      </view>
+      <view class="row" wx:if="{{detail.hq_review.rectification_standard}}">
+        <text class="label">整改标准</text>
+        <text class="val">{{detail.hq_review.rectification_standard}}</text>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{detail.appeal_reason || (detail.appeal_evidence && (detail.appeal_evidence.images || detail.appeal_evidence.video))}}">
+      <view class="section-title">店长申诉</view>
+      <view class="row" wx:if="{{detail.appeal_reason}}">
+        <text class="label">申诉理由</text>
+        <text class="val">{{detail.appeal_reason}}</text>
+      </view>
+      <view class="section-title" wx:if="{{detail.appeal_evidence && detail.appeal_evidence.images && detail.appeal_evidence.images.length}}">店长辅证图片</view>
+      <view class="imgs">
+        <image wx:for="{{detail.appeal_evidence.images}}" wx:key="*this" wx:for-item="url" class="thumb" src="{{url}}" mode="aspectFill"/>
+      </view>
+      <view class="row" wx:if="{{detail.appeal_evidence && detail.appeal_evidence.video}}">
+        <text class="label">店长辅证视频</text>
+        <text class="val">已提交视频</text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-title">第三方复查材料</view>
+      <view class="row" wx:if="{{detail.inspector_info}}">
+        <text class="label">第三方处理者</text>
+        <text class="val">{{detail.inspector_info.nickname || ('ID ' + detail.inspector_info.id)}}</text>
+      </view>
+      <block wx:if="{{detail.review_materials && detail.review_materials.images && detail.review_materials.images.length}}">
+        <view class="imgs">
+          <image wx:for="{{detail.review_materials.images}}" wx:key="*this" wx:for-item="u" class="thumb" src="{{u}}" mode="aspectFill"/>
+        </view>
+      </block>
+      <view class="row" wx:if="{{detail.verdict}}">
+        <text class="label">第三方点评</text>
+        <text class="val">{{detail.verdict}}</text>
+      </view>
+      <view class="row" wx:if="{{!detail.inspector_info}}">
+        <text class="label">状态</text>
+        <text class="val">第三方暂时未处理</text>
+      </view>
+    </view>
+
+    <view class="card actions">
+      <view class="section-title">总部二次判决</view>
+      <button class="btn-cancel" type="warn" bindtap="onCancelRectify" disabled="{{submitting}}">撤销决策</button>
+      <button class="btn-uphold" bindtap="onUpholdRectify" disabled="{{submitting}}">驳回申诉</button>
+    </view>
+  </view>
+</view>
+

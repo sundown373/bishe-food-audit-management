@@ -1,0 +1,38 @@
+<view class="page">
+  <view class="header">
+    <text class="title">点评</text>
+    <view class="search-row">
+      <input
+        class="search-input"
+        placeholder="搜索店铺名称或地址"
+        value="{{keyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearchConfirm"
+      />
+    </view>
+    <text class="tip">默认显示附近店铺（可接受任务距离×2内），搜索可查更多</text>
+  </view>
+  <view class="list-wrap">
+    <view class="loading-tip" wx:if="{{loading}}">加载中...</view>
+    <view class="empty-tip" wx:elif="{{empty}}">暂无店铺，可尝试搜索</view>
+    <block wx:else>
+      <view
+        class="card"
+        wx:for="{{list}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="goDetail"
+      >
+        <view class="card-name">{{item.name}}</view>
+        <text class="card-address" wx:if="{{item.address}}">{{item.address}}</text>
+        <text class="card-distance">约 {{item.distance_km}} km</text>
+      </view>
+    </block>
+  </view>
+  <view class="tab-bar">
+    <view class="tab-item" data-url="/pages/user/index" bindtap="goTab">首页</view>
+    <view class="tab-item" data-url="/pages/user/task" bindtap="goTab">任务</view>
+    <view class="tab-item active" data-url="/pages/user/feedback" bindtap="goTab">点评</view>
+    <view class="tab-item" data-url="/pages/user/profile" bindtap="goTab">个人</view>
+  </view>
+</view>

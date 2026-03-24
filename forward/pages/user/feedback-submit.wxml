@@ -1,0 +1,40 @@
+<view class="page">
+  <view class="header" wx:if="{{storeName}}">
+    <text class="subtitle">点评：{{storeName}}</text>
+  </view>
+  <view class="section">
+    <view class="section-title">评分（1～5 星）</view>
+    <view class="stars">
+      <text class="star {{rating >= item ? 'active' : ''}}" wx:for="{{starRange}}" wx:key="*this" data-value="{{item}}" bindtap="onStarTap">★</text>
+    </view>
+  </view>
+  <view class="section">
+    <view class="section-title">点评内容（必填）</view>
+    <textarea class="textarea" placeholder="请写下您的真实体验或建议，便于总部关注" value="{{content}}" bindinput="onContentInput" maxlength="500" />
+  </view>
+  <view class="section">
+    <view class="section-title">图片（可选）</view>
+    <view class="media-row">
+      <view class="img-wrap" wx:for="{{images}}" wx:key="*this">
+        <image class="img" src="{{item}}" mode="aspectFill" />
+        <text class="img-remove" data-index="{{index}}" bindtap="removeImage">删除</text>
+      </view>
+      <view class="img-add" bindtap="addImage" wx:if="{{images.length < 9}}">+</view>
+    </view>
+  </view>
+  <view class="section">
+    <view class="section-title">视频（可选，最多 1 个）</view>
+    <view class="media-row" wx:if="{{video}}">
+      <view class="video-wrap">
+        <video src="{{video}}" controls style="width:200rpx;height:120rpx;" />
+        <text class="video-remove" bindtap="removeVideo">删除</text>
+      </view>
+    </view>
+    <view class="media-row" wx:else>
+      <view class="video-add" bindtap="addVideo">+ 添加视频</view>
+    </view>
+  </view>
+  <view class="btn-wrap">
+    <button class="btn-submit" loading="{{submitting}}" bindtap="submit">提交点评</button>
+  </view>
+</view>
